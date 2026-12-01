@@ -34,10 +34,10 @@
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               {
-                "input": "src/theme/variables.scss"
+                "input": "src/global.scss"
               },
               {
-                "input": "src/global.scss"
+                "input": "src/theme/variables.scss"
               }
             ],
             "scripts": [],
