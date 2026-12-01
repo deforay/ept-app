@@ -1,0 +1,53 @@
+.updateNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 16px 4px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.35);
+  color: #1d2939;
+}
+
+.updateNoticeIcon {
+  color: var(--ion-color-primary);
+}
+
+.updateNoticeText {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.updateNoticeActions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.updateNoticeButton,
+.updateNoticeLater {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.updateNoticeButton {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+.updateNoticeLater {
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ion-color-primary-shade);
+}

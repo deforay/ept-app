@@ -1,4 +1,4 @@
-import { Provider, EnvironmentProviders } from '@angular/core';
+import { Provider, EnvironmentProviders, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
@@ -24,6 +24,7 @@ import { CrudServiceService } from '../app/service/crud/crud-service.service';
 import { NetworkService } from '../app/service/network.service';
 import { LocalShipmentFormService } from '../app/service/localShipmentForm/local-shipment-form.service';
 import { ToastService, LoaderService, AlertService, CommonService } from '../app/service/providers';
+import { AppUpdateService } from '../app/service/app-update/app-update.service';
 
 /**
  * Stand-ins for the Cordova plugins. Karma runs in a plain browser where the
@@ -64,8 +65,24 @@ function storageStub() {
   };
 }
 
+/**
+ * Reports no update, so pages that show the update notice never reach for the network. The
+ * update service's own spec swaps the real class back in.
+ */
+const appUpdateStub: Provider = {
+  provide: AppUpdateService,
+  useFactory: () => ({
+    dismissed: false,
+    installedVersion: () => Promise.resolve('0.0.0'),
+    newerPublishedVersion: () => Promise.resolve(null),
+  }),
+};
+
 /** Everything AppModule provides, with native plugins and HTTP replaced by test doubles. */
 export const testProviders: (Provider | EnvironmentProviders)[] = [
+  // The app bootstraps with zone-based change detection (main.ts); test the same way rather
+  // than under TestBed's zoneless default.
+  provideZoneChangeDetection(),
   provideIonicAngular(),
   provideHttpClient(),
   provideHttpClientTesting(),
@@ -80,4 +97,5 @@ export const testProviders: (Provider | EnvironmentProviders)[] = [
   AlertService,
   CommonService,
   NgForm,
+  appUpdateStub,
 ];

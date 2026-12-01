@@ -23,6 +23,8 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
+  <app-update-notice></app-update-notice>
+
   @if (shippingsArray.length!=0) {
     <ion-searchbar class="searchBar" [(ngModel)]="search" mode="ios" showCancelButton="never"
     #searchShipment="ngModel" name="searchShipment"></ion-searchbar>
