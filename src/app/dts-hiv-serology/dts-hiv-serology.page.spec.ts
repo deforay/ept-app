@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { DTSHIVSerologyPageModule } from './dts-hiv-serology.module';
 import { DTSHIVSerologyPage } from './dts-hiv-serology.page';
 
 describe('DTSHIVSerologyPage', () => {
@@ -9,8 +10,8 @@ describe('DTSHIVSerologyPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DTSHIVSerologyPage ],
-      providers: [provideIonicAngular()]
+      imports: [DTSHIVSerologyPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(DTSHIVSerologyPage);

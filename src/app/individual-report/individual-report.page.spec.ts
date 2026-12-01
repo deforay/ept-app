@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { IndividualReportPageModule } from './individual-report.module';
 import { IndividualReportPage } from './individual-report.page';
 
 describe('IndividualReportPage', () => {
@@ -9,8 +10,8 @@ describe('IndividualReportPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ IndividualReportPage ],
-      providers: [provideIonicAngular()]
+      imports: [IndividualReportPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(IndividualReportPage);

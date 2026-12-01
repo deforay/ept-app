@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { AppPasswordPageModule } from './app-password.module';
 import { AppPasswordPage } from './app-password.page';
 
 describe('AppPasswordPage', () => {
@@ -9,8 +10,8 @@ describe('AppPasswordPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AppPasswordPage ],
-      providers: [provideIonicAngular()]
+      imports: [AppPasswordPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(AppPasswordPage);
