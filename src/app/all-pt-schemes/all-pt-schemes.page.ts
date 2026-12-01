@@ -268,6 +268,16 @@ search:any;
 
   ngOnInit() {}
 
+  /** Due date has passed and the participant has not responded yet. */
+  isOverdue(item): boolean {
+    if (!item.resultDueDate || item.status == "finalized" || item.updatedOn != "" || item.isSynced == "false") {
+      return false;
+    }
+    const due = new Date(item.resultDueDate);
+    due.setHours(23, 59, 59, 999);
+    return due.getTime() < Date.now();
+  }
+
   getAllShippings() {
     this.skeltonArray = [{}, {}, {}, {}];
     this.storage.get("participantLogin").then((partiLoginResult) => {

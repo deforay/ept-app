@@ -139,8 +139,11 @@
                 </p>
               </ion-col>
               <ion-col>
-                <p class="ion-text-wrap" class="shipmentValues">
+                <p class="ion-text-wrap shipmentValues" [class.overdue]="isOverdue(item)">
                   <span>{{item.resultDueDate  | date :'d MMM y'}}</span>
+                  @if (isOverdue(item)) {
+                    <span class="overdueTag">Overdue</span>
+                  }
                 </p>
               </ion-col>
             </ion-row>
