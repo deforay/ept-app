@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../../testing/test-providers';
+import { ComponentsModule } from '../components.module';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
@@ -9,8 +10,8 @@ describe('HeaderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ HeaderComponent ],
-      providers: [provideIonicAngular()]
+      imports: [ComponentsModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderComponent);

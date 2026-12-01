@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { DtsHivViralloadPageModule } from './dts-hiv-viralload.module';
 import { DtsHivViralloadPage } from './dts-hiv-viralload.page';
 
 describe('DtsHivViralloadPage', () => {
@@ -9,8 +10,8 @@ describe('DtsHivViralloadPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DtsHivViralloadPage ],
-      providers: [provideIonicAngular()]
+      imports: [DtsHivViralloadPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(DtsHivViralloadPage);

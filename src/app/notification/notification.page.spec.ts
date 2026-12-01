@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { NotificationPageModule } from './notification.module';
 import { NotificationPage } from './notification.page';
 
 describe('NotificationPage', () => {
@@ -9,8 +10,8 @@ describe('NotificationPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NotificationPage ],
-      providers: [provideIonicAngular()]
+      imports: [NotificationPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(NotificationPage);

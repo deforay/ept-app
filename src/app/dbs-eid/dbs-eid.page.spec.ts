@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { DbsEidPageModule } from './dbs-eid.module';
 import { DbsEidPage } from './dbs-eid.page';
 
 describe('DbsEidPage', () => {
@@ -9,8 +10,8 @@ describe('DbsEidPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DbsEidPage ],
-      providers: [provideIonicAngular()]
+      imports: [DbsEidPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(DbsEidPage);

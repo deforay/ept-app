@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { SyncAllShipmentsPageModule } from './sync-all-shipments.module';
 import { SyncAllShipmentsPage } from './sync-all-shipments.page';
 
 describe('SyncAllShipmentsPage', () => {
@@ -9,8 +10,8 @@ describe('SyncAllShipmentsPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SyncAllShipmentsPage ],
-      providers: [provideIonicAngular()]
+      imports: [SyncAllShipmentsPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(SyncAllShipmentsPage);

@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { ProfilePageModule } from './profile.module';
 import { ProfilePage } from './profile.page';
 
 describe('ProfilePage', () => {
@@ -9,8 +10,8 @@ describe('ProfilePage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProfilePage ],
-      providers: [provideIonicAngular()]
+      imports: [ProfilePageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProfilePage);

@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideIonicAngular } from '@ionic/angular';
 
+import { testProviders } from '../../testing/test-providers';
+import { AllPTSchemesPageModule } from './all-pt-schemes.module';
 import { AllPTSchemesPage } from './all-pt-schemes.page';
 
 describe('AllPTSchemesPage', () => {
@@ -9,8 +10,8 @@ describe('AllPTSchemesPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AllPTSchemesPage ],
-      providers: [provideIonicAngular()]
+      imports: [AllPTSchemesPageModule],
+      providers: testProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(AllPTSchemesPage);
