@@ -59,3 +59,7 @@ ion-grid ion-row ion-col {
   font-weight: 400;
   font-size: 13px !important;
 }
+// Match the card's top inset to its side padding.
+.login-form mat-card-content {
+  padding-top: 16px;
+}
