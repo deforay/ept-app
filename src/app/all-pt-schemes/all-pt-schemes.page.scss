@@ -93,7 +93,6 @@ ion-footer {
 .funnelIcon {
     font-size: 25px;
     color: white;
-    margin-right: 15px;
 }
 
 .eptHeaderToolbar {
@@ -122,6 +121,22 @@ ion-menu-button {
     float: right;
 }
 
+// A negative margin here pushed the button past the toolbar's right edge and
+// clipped the "Filter" label; keep it inside and pull it up to the title line.
 .filterButton {
-    margin: -17px;
+    margin: -3px 4px 0 0;
+}
+.shipmentValues.overdue {
+    color: var(--ion-color-danger);
+}
+
+.overdueTag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: rgba(var(--ion-color-danger-rgb), 0.12);
+    color: var(--ion-color-danger);
+    font-size: 12px !important;
+    font-weight: 600;
 }
