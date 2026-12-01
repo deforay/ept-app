@@ -9,6 +9,7 @@ import { MaterialModule } from '../material.module';
 import { AllPTSchemesPage } from './all-pt-schemes.page';
 import { ComponentsModule } from '../component/components.module';
 import { SearchFilterPipe } from '../pipes/search-filter.pipe';
+import { UpdateNoticeComponent } from '../component/update-notice/update-notice.component';
 @NgModule({
   imports: [
     CommonModule,
@@ -18,6 +19,7 @@ import { SearchFilterPipe } from '../pipes/search-filter.pipe';
     ReactiveFormsModule,
     MaterialModule,
     SearchFilterPipe,
+    UpdateNoticeComponent,
     AllPTSchemesPageRoutingModule
   ],
   declarations: [AllPTSchemesPage]

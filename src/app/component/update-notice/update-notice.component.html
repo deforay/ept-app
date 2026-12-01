@@ -1,0 +1,38 @@
+@if (visible) {
+  <div class="updateNotice" role="status">
+    <mat-icon class="updateNoticeIcon" aria-hidden="true">system_update</mat-icon>
+    <div class="updateNoticeText">
+      @switch (playUpdate) {
+        @case ('downloading') {
+          <strong>Downloading the update{{playProgress ? ' (' + playProgress + '%)' : ''}}</strong>
+          <span>You can keep working; it installs when you restart.</span>
+        }
+        @case ('ready') {
+          <strong>The update is ready</strong>
+          <span>Restart e-PT to finish updating.</span>
+        }
+        @default {
+          <strong>A new version{{newerVersion ? ' (' + newerVersion + ')' : ''}} is available</strong>
+          <span>Update to get the latest fixes.</span>
+        }
+      }
+    </div>
+    <div class="updateNoticeActions">
+      @switch (playUpdate) {
+        @case ('available') {
+          <button type="button" class="updateNoticeButton" (click)="startPlayUpdate()">Update</button>
+        }
+        @case ('ready') {
+          <button type="button" class="updateNoticeButton" (click)="restartIntoUpdate()">Restart</button>
+        }
+        @case ('downloading') { }
+        @default {
+          <button type="button" class="updateNoticeButton" (click)="openPlayStore()">Update</button>
+        }
+      }
+      @if (playUpdate != 'downloading' && playUpdate != 'ready') {
+        <button type="button" class="updateNoticeLater" (click)="dismiss()">Later</button>
+      }
+    </div>
+  </div>
+}
