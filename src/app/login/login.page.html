@@ -9,7 +9,6 @@
   <form class="login-form">
 
     <mat-card>
-      <mat-card-title> </mat-card-title>
       <mat-card-content>
         <ion-grid>
           <ion-row>
@@ -19,10 +18,7 @@
                 <input matInput placeholder="https://ept.org.com" [formControl]="serverHostFormControl"
                   [errorStateMatcher]="matcher"
                   oninput="this.value?this.value=this.value.replace(/(?![A-Z a-z ./@:])./gmi,''):''" autocomplete="off">
-                  <button mat-icon-button matSuffix>
-                    <mat-icon class="matIcons">language
-                    </mat-icon>
-                  </button>
+                  <mat-icon matSuffix class="matIcons" aria-hidden="true">language</mat-icon>
 
                   @if (serverHostFormControl.hasError('required')) {
                     <mat-error>
@@ -42,10 +38,7 @@
                 <mat-label>Email</mat-label>
                 <input matInput placeholder="Email Id" [formControl]="emailFormControl" (keyup)="trimEmailFormControl()"
                   [errorStateMatcher]="matcher" autocomplete="off">
-                <button mat-icon-button matSuffix>
-                  <mat-icon class="matIcons">local_post_office
-                  </mat-icon>
-                </button>
+                <mat-icon matSuffix class="matIcons" aria-hidden="true">local_post_office</mat-icon>
 
                 @if ((emailFormControl.hasError('invalidemail') && !emailFormControl.hasError('required'))) {
                   <mat-error
@@ -68,14 +61,14 @@
                 <mat-label>Password</mat-label>
                 <input matInput [type]="pswdhide ? 'password' : 'text'" [formControl]="pswdFormControl"
                   [errorStateMatcher]="matcher" autocomplete="off">
-                <button mat-icon-button matSuffix (click)="pswdhide = !pswdhide" [attr.aria-label]="'hide password'"
-                  [attr.aria-pressed]="pswdhide">
+                <button type="button" mat-icon-button matSuffix (click)="pswdhide = !pswdhide"
+                  [attr.aria-label]="pswdhide ? 'Show password' : 'Hide password'">
                   <mat-icon class="matIcons">{{pswdhide ? 'visibility_off' : 'visibility'}}</mat-icon>
                 </button>
                 @if (!pswdFormControl.hasError('required') && pswdFormControl.hasError('trimmedThreeChars')) {
                   <mat-error
                     >
-                    Password must be atleast <strong>3 Characters</strong>
+                    Password must be at least <strong>3 Characters</strong>
                   </mat-error>
                 }
                 @if (pswdFormControl.hasError('required')) {
@@ -96,14 +89,8 @@
             </ion-col>
           </ion-row>
 
-          <ion-row>
-            <ion-col></ion-col>
-            <ion-col>
-              <button ion-col  mat-button color="secondary" class="forgot-btn"  (click)="forgotPassword()">Forgot Password?</button>
-            </ion-col>
-            <ion-col>
-              <!-- <p class="forgotPassword" mat-flat-button routerLink="/forgot-password">Forgot Password ?</p> -->
-            </ion-col>
+          <ion-row class="ion-justify-content-center">
+            <button type="button" mat-button class="forgot-btn" (click)="forgotPassword()">Forgot Password?</button>
           </ion-row>
         </ion-grid>
       </mat-card-content>
