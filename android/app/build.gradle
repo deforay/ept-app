@@ -14,8 +14,8 @@ android {
         applicationId "com.deforay.ept"
         minSdkVersion rootProject.ext.minSdkVersion
         // 3.0.2 (the last Cordova build) was 30002 on Play; keep the same MAJOR*10000+MINOR*100+PATCH scheme.
-        versionCode 30100
-        versionName "3.1.0"
+        versionCode 30101
+        versionName "3.1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
