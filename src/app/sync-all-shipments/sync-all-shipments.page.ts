@@ -333,7 +333,7 @@ private router: Router, public modalController: ModalController,
         }
         , (err) => {
 
-          this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+          this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
 
         }
       );
@@ -422,7 +422,7 @@ private router: Router, public modalController: ModalController,
           }
         }, (err) => {
           if (this.errSyncAllCount == 0) {
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
             this.errSyncAllCount++;
           }
         });

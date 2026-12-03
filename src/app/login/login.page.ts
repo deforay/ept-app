@@ -136,7 +136,7 @@ export class LoginPage implements OnInit {
   async login() {
 
     if (this.network.type == 'none') {
-      this.alertService.presentAlert('Alert', "You are offline.Please connect with online");
+      this.alertService.presentAlert('Alert', "You are offline. Connect to the internet.");
     } else {
 
       if (this.emailFormControl.invalid || this.pswdFormControl.invalid || this.serverHostFormControl.invalid) {
@@ -226,7 +226,7 @@ export class LoginPage implements OnInit {
                   if (err && err.status === 0) {
                     this.alertService.presentAlert('Alert', 'Could not connect securely to ' + apiUrl.trim() + '. Check the server address. ePT servers must use https.');
                   } else {
-                    this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+                    this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
                   }
                 });
             }
@@ -248,7 +248,7 @@ export class LoginPage implements OnInit {
         this.alertService.presentAlert('Alert', result["message"]);
       }
     }, (err) => {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
     });
   }
 

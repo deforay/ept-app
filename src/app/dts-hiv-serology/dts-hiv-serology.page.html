@@ -19,7 +19,7 @@
 
   @if (isViewPage==false) {
     <p class="infoMsg">
-      Please review and verify your result submission
+      Check your result, then tap Confirm.
     </p>
   }
 
@@ -102,7 +102,7 @@
           <ion-row>
             <ion-col size="6" class="grid-readonly-col">
               <p class="ion-text-wrap">
-                <span class="text-title-color">Tel Phone No</span>
+                <span class="text-title-color">Telephone No</span>
               </p>
             </ion-col>
             <ion-col size="1" class="grid-readonly-col">
@@ -253,7 +253,7 @@
                         [readonly]="isView!='true'"
                         [disabled]="isView=='true'"
                         [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
-                        data-alert="Please choose Test Receipt Date"
+                        data-alert="Choose Test Receipt Date"
                         id="testReceiptDate"
                         />
                       <mat-datepicker-toggle
@@ -308,7 +308,7 @@
                                   [required]="isSampleRehydDateMandatory"
                                   [readonly]="isView!='true'"
                                   [disabled]="isView=='true'"
-                                  data-alert="Please choose Sample Rehydration Date"
+                                  data-alert="Choose Sample Rehydration Date"
                                   id="sampleRehydrationDate"
                                   />
                                 <mat-datepicker-toggle
@@ -361,7 +361,7 @@
                                         required
                                         [readonly]="isView!='true'"
                                         [disabled]="isView=='true'"
-                                        data-alert="Please choose Testing Date"
+                                        data-alert="Choose Testing Date"
                                         id="shipmentTestingDate"
                                         />
                                       <mat-datepicker-toggle
@@ -417,7 +417,7 @@
                                                   [required]="isPartiEditRespDate"
                                                   [readonly]="isView!='true'"
                                                   [disabled]="isView=='true'"
-                                                  data-alert="Please choose Response Date"
+                                                  data-alert="Choose Response Date"
                                                   id="responseDate"
                                                   />
                                                 <mat-datepicker-toggle
@@ -466,7 +466,7 @@
                                                         required
                                                         [disabled]="isView=='true'"
                                                         (ngModelChange)="onSelectedAlgorithm($event)"
-                                                        data-alert="Please select the Algorithm Used"
+                                                        data-alert="Select the Algorithm Used"
                                                         id="algorithmUsedSelected"
                                                         >
                                                         <mat-option>--Select--</mat-option>
@@ -480,7 +480,7 @@
                                                       </mat-select>
                                                       @if (!algorithmUsedSelected) {
                                                         <mat-error
-                                                          >Please choose the Algorithm Used
+                                                          >Choose the Algorithm Used
                                                         </mat-error>
                                                       }
                                                     </mat-form-field>
@@ -508,7 +508,7 @@
                                                                 #rmode="ngModel"
                                                                 [required]="isPartiEditModeRec"
                                                                 [disabled]="isView=='true'"
-                                                                data-alert="Please select Mode Of Receipt"
+                                                                data-alert="Select Mode of Receipt"
                                                                 id="modeOfReceipt"
                                                                 >
                                                                 <mat-option>--Select--</mat-option>
@@ -522,7 +522,7 @@
                                                               </mat-select>
                                                               @if (!shipmentData.modeOfReceipt && isPartiEditModeRec) {
                                                                 <mat-error
-                                                                  >Please choose the Mode Of Receipt
+                                                                  >Choose the Mode of Receipt
                                                                 </mat-error>
                                                               }
                                                             </mat-form-field>
@@ -536,13 +536,13 @@
                                                               class="login-full-width grid-col-form"
                                                               appearance="outline"
                                                               >
-                                                              <mat-label>Condition Of PT Samples </mat-label>
+                                                              <mat-label>Condition of PT Samples </mat-label>
                                                               <mat-select
                                                                 [(ngModel)]="shipmentData.conditionOfPTSamples"
                                                                 name="conditionOfPTSamples"
                                                                 #conditionOfPTSamples="ngModel"
                                                                 [disabled]="isView=='true'"
-                                                                data-alert="Please select Condition Of PT Samples"
+                                                                data-alert="Select Condition of PT Samples"
                                                                 id="conditionOfPTSamples"
                                                                 >
                                                                 <mat-option>--Select--</mat-option>
@@ -556,7 +556,7 @@
                                                               </mat-select>
                                                               <!-- <mat-error
                                                               *ngIf="!shipmentData.conditionOfPTSamplesDropdown"
-                                                              >Please choose the Condition Of PT Samples
+                                                              >Choose the Condition of PT Samples
                                                             </mat-error> -->
                                                           </mat-form-field>
                                                         </ion-col>
@@ -565,13 +565,13 @@
                                                             class="login-full-width grid-col-form"
                                                             appearance="outline"
                                                             >
-                                                            <mat-label>Refridgerator </mat-label>
+                                                            <mat-label>Refrigerator </mat-label>
                                                             <mat-select
                                                               [(ngModel)]="shipmentData.refridgerator"
                                                               name="refridgeratorStatus"
                                                               #refridgeratorStatus="ngModel"
                                                               [disabled]="isView=='true'"
-                                                              data-alert="Please select Refridgerator Status"
+                                                              data-alert="Select Refrigerator Status"
                                                               id="refridgeratorStatus"
                                                               >
                                                               <mat-option>--Select--</mat-option>
@@ -585,7 +585,7 @@
                                                             </mat-select>
                                                             <!-- <mat-error
                                                             *ngIf="!shipmentData.conditionOfPTSamplesDropdown"
-                                                            >Please choose the Condition Of PT Samples
+                                                            >Choose the Condition of PT Samples
                                                           </mat-error> -->
                                                         </mat-form-field>
                                                       </ion-col>
@@ -610,13 +610,13 @@
                                                           class="login-full-width grid-col-form"
                                                           appearance="outline"
                                                           >
-                                                          <mat-label>Stop Watch </mat-label>
+                                                          <mat-label>Stopwatch </mat-label>
                                                           <mat-select
                                                             [(ngModel)]="shipmentData.stopWatch"
                                                             name="stopWatch"
                                                             #stopWatch="ngModel"
                                                             [disabled]="isView=='true'"
-                                                            data-alert="Please select Stop Watch Status"
+                                                            data-alert="Select Stopwatch Status"
                                                             id="stopWatch"
                                                             >
                                                             <mat-option>--Select--</mat-option>
@@ -630,7 +630,7 @@
                                                           </mat-select>
                                                           <!-- <mat-error
                                                           *ngIf="!shipmentData.conditionOfPTSamplesDropdown"
-                                                          >Please choose the Condition Of PT Samples
+                                                          >Choose the Condition of PT Samples
                                                         </mat-error> -->
                                                       </mat-form-field>
                                                     </ion-col>
@@ -707,7 +707,7 @@
                                                                 [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
                                                                 [readonly]="isView!='true'"
                                                                 [disabled]="isView=='true'"
-                                                                data-alert="Please choose QC Date"
+                                                                data-alert="Choose QC Date"
                                                                 id="qcDate"
                                                                 />
                                                               <mat-datepicker-toggle
@@ -757,7 +757,7 @@
                                                                         placeholder="QC Done By"
                                                                         [required]="isQCDoneShow && qcDone=='yes'"
                                                                         [disabled]="isView=='true'"
-                                                                        data-alert="Please enter QC Done By"
+                                                                        data-alert="Enter QC Done By"
                                                                         id="qcDoneBy"
                                                                         />
                                                                       @if (!qcDoneBy) {
@@ -859,7 +859,7 @@
                                                                           </mat-select>
                                                                           @if (ptPanelNotTested && !ptPanelData.notTestedReasonSelected) {
                                                                             <mat-error
-                                                                              >Please choose the Reason for not testing
+                                                                              >Choose the Reason for not testing
                                                                             </mat-error>
                                                                           }
                                                                         </mat-form-field>
@@ -893,7 +893,7 @@
                                                                           </mat-select>
                                                                           @if (ptPanelNotTested && !ptPanelData.receivedPtPanel) {
                                                                             <mat-error
-                                                                              >Please choose Whether PT Pannel Received or not?
+                                                                              >Choose whether you received the PT panel.
                                                                             </mat-error>
                                                                           }
                                                                         </mat-form-field>
@@ -920,7 +920,7 @@
                                                                           ></textarea>
                                                                           @if (ptPanelNotTested && !ptPanelData.ptNotTestedComments) {
                                                                             <mat-error
-                                                                              >Please Enter Your Comments
+                                                                              >Enter your comments
                                                                             </mat-error>
                                                                           }
                                                                         </mat-form-field>
@@ -940,7 +940,7 @@
                                                                             [(ngModel)]="ptPanelData.ptSupportComments"
                                                                           ></textarea>
                                                                           <!-- [required]="ptPanelNotTested" -->
-                                                                          <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Please Enter Your Comments
+                                                                          <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Enter your comments
                                                                         </mat-error> -->
                                                                       </mat-form-field>
                                                                     </ion-col>
@@ -1227,7 +1227,7 @@
                                                                                               </mat-option>
                                                                                             }
                                                                                           </mat-select>
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result1Arr[i]">Please Enter {{sampleDetailsArray.resultsText[0]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result1Arr[i]">Enter {{sampleDetailsArray.resultsText[0]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1257,7 +1257,7 @@
                                                                                               </mat-option>
                                                                                             }
                                                                                           </mat-select>
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result2Arr[i]">Please Enter{{sampleDetailsArray.resultsText[1]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result2Arr[i]">Enter {{sampleDetailsArray.resultsText[1]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1289,7 +1289,7 @@
                                                                                               </mat-option>
                                                                                             }
                                                                                           </mat-select>
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result3Arr[i]">Please Enter {{sampleDetailsArray.resultsText[2]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !result3Arr[i]">Enter {{sampleDetailsArray.resultsText[2]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1321,7 +1321,7 @@
                                                                                             }
                                                                                           </mat-select>
                                                                                           <!-- [required]="samplesArray.mandatory[i]==true"         -->
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Please Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1353,7 +1353,7 @@
                                                                                             }
                                                                                           </mat-select>
                                                                                           <!-- [required]="samplesArray.mandatory[i]==true"         -->
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Please Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1385,7 +1385,7 @@
                                                                                             }
                                                                                           </mat-select>
                                                                                           <!-- [required]="samplesArray.mandatory[i]==true"         -->
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Please Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>
@@ -1416,7 +1416,7 @@
                                                                                             }
                                                                                           </mat-select>
                                                                                           <!-- [required]="samplesArray.mandatory[i]==true"         -->
-                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Please Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
+                                                                                          <!-- <mat-error *ngIf="samplesArray.mandatory[i]==true && !finalResultArr[i]">Enter {{sampleDetailsArray.resultsText[3]}}</mat-error> -->
                                                                                         </mat-form-field>
                                                                                       </ion-col>
                                                                                     </ion-row>

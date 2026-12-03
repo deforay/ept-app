@@ -48,7 +48,7 @@ export class HeaderComponent implements OnInit {
         // this.router.navigate(['/all-pt-schemes'], {
         //   replaceUrl: true
         // });
-        this.alertService.presentAlertConfirm('ePT', '', "Are you sure want to exit?", 'No', 'Yes', 'formExitAlert');
+        this.alertService.presentAlertConfirm('ePT', '', "Are you sure you want to exit?", 'No', 'Yes', 'formExitAlert');
       }
     }
   }

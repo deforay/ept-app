@@ -161,7 +161,7 @@ export class NotificationPage implements OnInit {
             this.skeltonArray = [];
             this.showNoData = true;
             if (this.networkType != 'none') {
-              this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+              this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
             }
           });
       }
@@ -191,7 +191,7 @@ export class NotificationPage implements OnInit {
       }
     }, (err) => {
 
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
     });
   }
 
@@ -218,7 +218,7 @@ export class NotificationPage implements OnInit {
         this.alertService.presentAlert('Alert', result["message"]);
       }
     }, (err) => {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
     });
   }
 

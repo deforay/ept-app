@@ -112,7 +112,7 @@ export class LocalShipmentFormService {
           if (this.localShipmentFormArray.length != 0) {
             this.alertService.presentAlert(
               "Success",
-              "Thank you for submitting your result.<br> Your result is recorded on this device.<br><br>To send the result to PT provider, please click on the sync button once your device is connected to the internet.",
+              "Thank you for submitting your result.<br> Your result is recorded on this device.<br><br>To send the result to the PT provider, connect to the internet, then tap Sync.",
               "offlineSyncMsg"
             );
           }

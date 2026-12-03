@@ -13,7 +13,7 @@
   }
 
   @if (isViewPage==false) {
-    <p  class="infoMsg">Please review and verify your result submission</p>
+    <p  class="infoMsg">Check your result, then tap Confirm.</p>
   }
 
   <mat-accordion class="example-headers-align">
@@ -169,7 +169,7 @@
             }</mat-label>
             <input matInput [(ngModel)]="partDetailsArray.labDirectorName"
               placeholder="Enter Lab Director Name." #labDirectorName="ngModel" name="labDirectorName" required
-              [disabled]="isView=='true'" data-alert="Please enter Lab Director Name." id="labDirectorName">
+              [disabled]="isView=='true'" data-alert="Enter Lab Director Name." id="labDirectorName">
             @if (!partDetailsArray.labDirectorName) {
               <mat-error>
                 Lab Director Name is required
@@ -187,7 +187,7 @@
             <input matInput [(ngModel)]="labDirectorEmail" (change)="changeDirectorMail()"
               placeholder="Enter Lab Director Email." name="eidLabDirectorEmail" type="email"
               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required #eidLabDirectorEmail="ngModel"
-              [disabled]="isView=='true'" data-alert="Please enter Lab Director Email." id="eidLabDirectorEmail">
+              [disabled]="isView=='true'" data-alert="Enter Lab Director Email." id="eidLabDirectorEmail">
             @if (!labDirectorEmail) {
               <mat-error>
                 Lab Director Email is required
@@ -195,7 +195,7 @@
             }
             @if (labDirectorEmail && eidLabDirectorEmail.errors?.pattern) {
               <mat-error>
-                Please enter a valid email address
+                Enter a valid email address
               </mat-error>
             }
           </mat-form-field>
@@ -209,9 +209,9 @@
               } </mat-label>
               <input matInput [(ngModel)]="changeLabDirectorEmail" placeholder="enter Confirm Lab Director Email" name="changeLabDirectorEmail"
                 pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required type="email"
-                [disabled]="isView=='true'" data-alert="Please enter Confirm Lab Director Email." id="changeLabDirectorEmail">
+                [disabled]="isView=='true'" data-alert="Enter Confirm Lab Director Email." id="changeLabDirectorEmail">
               <!-- <mat-error *ngIf="changeLabDirectorEmail && changeLabDirectorEmail.errors?.pattern">
-              Please enter a valid email address
+              Enter a valid email address
             </mat-error> -->
             @if (!changeLabDirectorEmail) {
               <mat-error>
@@ -219,7 +219,7 @@
             }
             @if ((changeLabDirectorEmail && (changeLabDirectorEmail != labDirectorEmail))) {
               <mat-error>
-              Email doesn't match</mat-error>
+              Email does not match</mat-error>
             }
           </mat-form-field>
         </ion-col>
@@ -233,7 +233,7 @@
           }</mat-label>
           <input matInput [(ngModel)]="partDetailsArray.contactPersonName"
             placeholder="Enter Contact Person Name." #contactPersonName="ngModel" name="contactPersonName" required
-            [disabled]="isView=='true'" data-alert="Please enter Contact Person Name." id="contactPersonName">
+            [disabled]="isView=='true'" data-alert="Enter Contact Person Name." id="contactPersonName">
           @if (!partDetailsArray.contactPersonName) {
             <mat-error>
               Contact Person Name is required
@@ -251,7 +251,7 @@
           <input matInput [(ngModel)]="contactPersonEmail" (change)="changeContactMail()"
             placeholder="Enter Contact Person Email." name="eidContactPersonEmail" type="email"
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required #eidContactPersonEmail="ngModel"
-            [disabled]="isView=='true'" data-alert="Please enter Contact Person Email." id="eidContactPersonEmail">
+            [disabled]="isView=='true'" data-alert="Enter Contact Person Email." id="eidContactPersonEmail">
           @if (!contactPersonEmail) {
             <mat-error>
               Contact Person Email is required
@@ -259,7 +259,7 @@
           }
           @if (contactPersonEmail && eidContactPersonEmail.errors?.pattern) {
             <mat-error>
-              Please enter a valid email address
+              Enter a valid email address
             </mat-error>
           }
         </mat-form-field>
@@ -272,9 +272,9 @@
             } </mat-label>
             <input matInput [(ngModel)]="changeContactPersonEmail" placeholder="enter Confirm Contact Person Email" name="changeContactPersonEmail"
               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required type="email"
-              [disabled]="isView=='true'" data-alert="Please enter Confirm Contact Person Email." id="changeContactPersonEmail">
+              [disabled]="isView=='true'" data-alert="Enter Confirm Contact Person Email." id="changeContactPersonEmail">
             <!-- <mat-error *ngIf="changeContactPersonEmail && changeContactPersonEmail.errors?.pattern">
-            Please enter a valid email address
+            Enter a valid email address
           </mat-error> -->
           @if (!changeContactPersonEmail) {
             <mat-error>
@@ -282,7 +282,7 @@
           }
           @if ((changeContactPersonEmail && (changeContactPersonEmail != contactPersonEmail))) {
             <mat-error>
-            Email doesn't match</mat-error>
+            Email does not match</mat-error>
           }
         </mat-form-field>
       </ion-col>
@@ -296,7 +296,7 @@
         }</mat-label>
         <input matInput [(ngModel)]="partDetailsArray.contactPersonTelephone"  type="number"maxlength="12"
           placeholder="Enter Contact Person Phone." #contactPersonTelephone="ngModel" name="contactPersonTelephone" required
-          [disabled]="isView=='true'" data-alert="Please enter Contact Person Phone." id="contactPersonTelephone">
+          [disabled]="isView=='true'" data-alert="Enter Contact Person Phone." id="contactPersonTelephone">
         @if (!partDetailsArray.contactPersonTelephone) {
           <mat-error>
             Contact Person Phone is required
@@ -537,7 +537,7 @@
             </mat-select>
             @if (!vlassay) {
               <mat-error>
-              Please choose Viral Load Assay </mat-error>
+              Choose Viral Load Assay </mat-error>
             }
           </mat-form-field>
         </ion-col>
@@ -545,14 +545,14 @@
         @if (isSelectedOther) {
           <ion-col size="6" size-xs class="grid-input-col">
             <mat-form-field class="login-full-width grid-col-form inputBox" appearance="outline">
-              <mat-label class="matLabel">Please specify Other Assay Name @if (isView=='true') {
+              <mat-label class="matLabel">Enter the Other Assay Name @if (isView=='true') {
                 <span class="danger-text">*</span>
               }</mat-label>
               <input matInput [(ngModel)]="othervlassay" name="vlOthervlassay" #vlOthervlassay="ngModel"
                 placeholder="Enter Other Assay Name" required [disabled]="isView=='true'">
               @if (!othervlassay && isSelectedOther) {
                 <mat-error>
-                Please specify Other Assay Name </mat-error>
+                Enter the Other Assay Name </mat-error>
               }
             </mat-form-field>
           </ion-col>
@@ -588,8 +588,8 @@
               <input matInput [(ngModel)]="assayLotNo" name="vlAssayLotNo" #vlAssayLotNo="ngModel"
                 placeholder="Enter Assay Lot Number" [disabled]="isView=='true'" required>
               @if (!assayLotNo) {
-                <mat-error>Please
-                enter Assay Lot Number</mat-error>
+                <mat-error>
+                Enter Assay Lot Number</mat-error>
               }
             </mat-form-field>
           </ion-col>
@@ -745,7 +745,7 @@
         <ion-row>
           <ion-col class="grid-input-col">
             <section class="div-section">
-              <p>Please Note :</p>
+              <p>Note:</p>
               <ul>
                 @for (item of ptPanelTestData.notes; track item) {
                   <li>
@@ -807,14 +807,14 @@
                                 @if (ptPanelTestData.controlArray.mandatory[i]==true && !ptPanelTestData.vlResult[k] && (ptPanelTest==false || !ptPanelTest)) {
                                   <mat-error
                                     >
-                                    Please Enter <span
+                                    Enter <span
                                   [innerHTML]="ptPanelTestData.controlHeads[ptPanelTestData.controlHeads.length-2]"></span>
                                 </mat-error>
                               }
                             </mat-form-field>
                             <!-- <div class="errorMsg"
                             *ngIf="isNextStepPanelTest==true && ptPanelTestData.controlArray.mandatory[i]==true && (!vlResultArray[k] || vlResultArray[k]=='') && (ptPanelTest==false || !ptPanelTest)">
-                            Please Enter <span
+                            Enter <span
                           [innerHTML]="ptPanelTestData.controlHeads[ptPanelTestData.controlHeads.length-2]"></span>
                         </div> -->
                       </ion-col>
@@ -845,7 +845,7 @@
                       @if (ptPanelTestData.controlArray.mandatory[i]==true && !ptPanelTestData.tndArray[j] && (ptPanelTest==false || !ptPanelTest)) {
                         <mat-error
                           >
-                          Please Enter {{ptPanelTestData.controlHeads[ptPanelTestData.controlHeads.length-1]}}
+                          Enter {{ptPanelTestData.controlHeads[ptPanelTestData.controlHeads.length-1]}}
                         </mat-error>
                       }
                     </mat-radio-group>
@@ -881,7 +881,7 @@
             }
           </mat-select>
           @if (!ptPanelNotTestData.vlNotTestedReason && ptPanelTest) {
-            <mat-error>Please choose the Reason for not
+            <mat-error>Choose the Reason for not
             testing</mat-error>
           }
         </mat-form-field>
@@ -895,7 +895,7 @@
             [(ngModel)]="ptPanelNotTestData.ptNotTestedComments" name="ptNotTestedComments"
           #ptNotTestedComments="ngModel" [required]="ptPanelTest" [disabled]="isView=='true'"></textarea>
           @if (!ptPanelNotTestData.ptNotTestedComments && ptPanelTest) {
-            <mat-error>Please Enter Your Comments
+            <mat-error>Enter your comments
             </mat-error>
           }
         </mat-form-field>
@@ -906,7 +906,7 @@
           <textarea matInput placeholder="Enter Your Comments here"
             [(ngModel)]="ptPanelNotTestData.ptSupportComments" name="ptSupportComments"
           #ptSupportComments="ngModel" [disabled]="isView=='true'"></textarea>
-          <!-- <mat-error *ngIf="!ptPanelNotTestData.ptSupportComments && ptPanelTest">Please Enter Your Comments
+          <!-- <mat-error *ngIf="!ptPanelNotTestData.ptSupportComments && ptPanelTest">Enter your comments
         </mat-error> -->
       </mat-form-field>
     </ion-col>

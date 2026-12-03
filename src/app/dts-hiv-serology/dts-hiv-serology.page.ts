@@ -885,17 +885,17 @@ export class DTSHIVSerologyPage implements OnInit {
           if ( !this.ptPanelData["notTestedReasonSelected"] ) {
             this.alertService.presentAlert(
               "Alert",
-              "Please choose the " + this.ptPanelData["notTestedReasonText"]
+              "Choose the " + this.ptPanelData["notTestedReasonText"]
             );
           } else if ( !this.ptPanelData["receivedPtPanel"] ) {
             this.alertService.presentAlert(
               "Alert",
-              "Please enter Whether Received the PT Panel or not? "
+              "Choose whether you received the PT panel. "
             );
           } else if ( !this.ptPanelData["ptNotTestedComments"] ) {
             this.alertService.presentAlert(
               "Alert",
-              "Please enter " + this.ptPanelData["ptNotTestedCommentsText"]
+              "Enter " + this.ptPanelData["ptNotTestedCommentsText"]
             );
           } else {
           }
@@ -946,12 +946,12 @@ export class DTSHIVSerologyPage implements OnInit {
           if ( !this.supReview ) {
             this.alertService.presentAlert(
               "Alert",
-              "Please choose the Supervisor Review"
+              "Choose the Supervisor Review"
             );
           } else if ( this.supReview == "yes" && !this.supervisorName ) {
             this.alertService.presentAlert(
               "Alert",
-              "Please enter the Supervisor Name"
+              "Enter the Supervisor Name"
             );
           }
         }
@@ -1662,7 +1662,7 @@ export class DTSHIVSerologyPage implements OnInit {
           ( err ) => {
             this.alertService.presentAlert(
               "Alert",
-              "Something went wrong.Please try again later"
+              "Something went wrong. Try again later."
             );
           }
         );

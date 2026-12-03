@@ -13,7 +13,7 @@
   }
 
   @if (isViewPage==false) {
-    <p  class="infoMsg">Please review and verify your result submission</p>
+    <p  class="infoMsg">Check your result, then tap Confirm.</p>
   }
 
   <mat-accordion class="example-headers-align">
@@ -83,7 +83,7 @@
                   }</mat-label>
                   <input matInput [(ngModel)]="participantData.labDirectorName"
                     placeholder="Enter Lab Director Name." #labDirectorName="ngModel" name="labDirectorName" required
-                    [disabled]="isView=='true'" data-alert="Please enter Lab Director Name." id="labDirectorName">
+                    [disabled]="isView=='true'" data-alert="Enter Lab Director Name." id="labDirectorName">
                   @if (!participantData.labDirectorName) {
                     <mat-error>
                       Lab Director Name is required
@@ -101,7 +101,7 @@
                   <input matInput [(ngModel)]="labDirectorEmail" (change)="changeDirectorMail()"
                     placeholder="Enter Lab Director Email." name="eidLabDirectorEmail" type="email"
                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required #eidLabDirectorEmail="ngModel"
-                    [disabled]="isView=='true'" data-alert="Please enter Lab Director Email." id="eidLabDirectorEmail">
+                    [disabled]="isView=='true'" data-alert="Enter Lab Director Email." id="eidLabDirectorEmail">
                   @if (!labDirectorEmail) {
                     <mat-error>
                       Lab Director Email is required
@@ -109,7 +109,7 @@
                   }
                   @if (labDirectorEmail && eidLabDirectorEmail.errors?.pattern) {
                     <mat-error>
-                      Please enter a valid email address
+                      Enter a valid email address
                     </mat-error>
                   }
                 </mat-form-field>
@@ -123,9 +123,9 @@
                     } </mat-label>
                     <input matInput [(ngModel)]="changeLabDirectorEmail" placeholder="enter Confirm Lab Director Email" name="changeLabDirectorEmail"
                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required type="email"
-                      [disabled]="isView=='true'" data-alert="Please enter Confirm Lab Director Email." id="changeLabDirectorEmail">
+                      [disabled]="isView=='true'" data-alert="Enter Confirm Lab Director Email." id="changeLabDirectorEmail">
                     <!-- <mat-error *ngIf="changeLabDirectorEmail && changeLabDirectorEmail.errors?.pattern">
-                    Please enter a valid email address
+                    Enter a valid email address
                   </mat-error> -->
                   @if (!changeLabDirectorEmail) {
                     <mat-error>
@@ -133,7 +133,7 @@
                   }
                   @if ((changeLabDirectorEmail && (changeLabDirectorEmail != labDirectorEmail))) {
                     <mat-error>
-                    Email doesn't match</mat-error>
+                    Email does not match</mat-error>
                   }
                 </mat-form-field>
               </ion-col>
@@ -147,7 +147,7 @@
                 }</mat-label>
                 <input matInput [(ngModel)]="participantData.contactPersonName"
                   placeholder="Enter Contact Person Name." #contactPersonName="ngModel" name="contactPersonName" required
-                  [disabled]="isView=='true'" data-alert="Please enter Contact Person Name." id="contactPersonName">
+                  [disabled]="isView=='true'" data-alert="Enter Contact Person Name." id="contactPersonName">
                 @if (!participantData.contactPersonName) {
                   <mat-error>
                     Contact Person Name is required
@@ -165,7 +165,7 @@
                 <input matInput [(ngModel)]="contactPersonEmail" (change)="changeContactMail()"
                   placeholder="Enter Contact Person Email." name="eidContactPersonEmail" type="email"
                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required #eidContactPersonEmail="ngModel"
-                  [disabled]="isView=='true'" data-alert="Please enter Contact Person Email." id="eidContactPersonEmail">
+                  [disabled]="isView=='true'" data-alert="Enter Contact Person Email." id="eidContactPersonEmail">
                 @if (!contactPersonEmail) {
                   <mat-error>
                     Contact Person Email is required
@@ -173,7 +173,7 @@
                 }
                 @if (contactPersonEmail && eidContactPersonEmail.errors?.pattern) {
                   <mat-error>
-                    Please enter a valid email address
+                    Enter a valid email address
                   </mat-error>
                 }
               </mat-form-field>
@@ -186,9 +186,9 @@
                   } </mat-label>
                   <input matInput [(ngModel)]="changeContactPersonEmail" placeholder="enter Confirm Contact Person Email" name="changeContactPersonEmail"
                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" required type="email"
-                    [disabled]="isView=='true'" data-alert="Please enter Confirm Contact Person Email." id="changeContactPersonEmail">
+                    [disabled]="isView=='true'" data-alert="Enter Confirm Contact Person Email." id="changeContactPersonEmail">
                   <!-- <mat-error *ngIf="changeContactPersonEmail && changeContactPersonEmail.errors?.pattern">
-                  Please enter a valid email address
+                  Enter a valid email address
                 </mat-error> -->
                 @if (!changeContactPersonEmail) {
                   <mat-error>
@@ -196,7 +196,7 @@
                 }
                 @if ((changeContactPersonEmail && (changeContactPersonEmail != contactPersonEmail))) {
                   <mat-error>
-                  Email doesn't match</mat-error>
+                  Email does not match</mat-error>
                 }
               </mat-form-field>
             </ion-col>
@@ -210,7 +210,7 @@
               }</mat-label>
               <input matInput  type="number"maxlength="12" [(ngModel)]="participantData.contactPersonTelephone"
                 placeholder="Enter Contact Person Phone." name="contactPersonTelephone" required
-                [disabled]="isView=='true'" data-alert="Please enter Contact Person Phone." id="contactPersonTelephone">
+                [disabled]="isView=='true'" data-alert="Enter Contact Person Phone." id="contactPersonTelephone">
               @if (!participantData.contactPersonTelephone) {
                 <mat-error>
                   Contact Person Phone is required
@@ -370,7 +370,7 @@
               </mat-label>
               <input matInput [matDatepicker]="testReceiptPicker"  class="datepicker-input"
                 [(ngModel)]="shipmentData.testReceiptDate" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}" [readonly]="isView!='true'" [disabled]="isView=='true'" #eidTestRecieptDate="ngModel"
-                name="eidTestRecieptDate" placeholder="Choose Shipment Receipt Date" required data-alert="Please choose Shipment Receipt Date" id="testReceiptDate">
+                name="eidTestRecieptDate" placeholder="Choose Shipment Receipt Date" required data-alert="Choose Shipment Receipt Date" id="testReceiptDate">
               <mat-datepicker-toggle matSuffix [for]="testReceiptPicker"></mat-datepicker-toggle>
               @if (isView=='false') {
                 <ion-icon name="close"  class="clearDateIcon" (click)="clearTestReceiptDate()"></ion-icon>
@@ -387,7 +387,7 @@
             <mat-label>Sample Rehydration Date <span class="danger-text" *ngIf="isView=='true'">*</span></mat-label>
             <input matInput [matDatepicker]="sampleRhdPicker" #eidSampleRehydrationDate="ngModel"
               name="eidSampleRehydrationDate" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}" [(ngModel)]="shipmentData.sampleRehydrationDate"
-              placeholder="Choose Sample Rehydration Date" [readonly]="isView!='true'" [disabled]="isView=='true'"  required data-alert="Please choose Sample Rehydration Date" id="sampleRehydrationDate">
+              placeholder="Choose Sample Rehydration Date" [readonly]="isView!='true'" [disabled]="isView=='true'"  required data-alert="Choose Sample Rehydration Date" id="sampleRehydrationDate">
             <mat-datepicker-toggle matSuffix [for]="sampleRhdPicker"></mat-datepicker-toggle>
             <ion-icon name="close"  *ngIf="isView=='false'" class="clearDateIcon" (click)="clearSampleRehydDate()"></ion-icon>
             <mat-datepicker #sampleRhdPicker [disabled]="isView=='true'"></mat-datepicker>
@@ -425,7 +425,7 @@
             }
           </mat-select>
           @if (!shipmentData.extractionAssay) {
-            <mat-error>Please choose Extraction Assay </mat-error>
+            <mat-error>Choose Extraction Assay </mat-error>
           }
         </mat-form-field>
       </ion-col>
@@ -439,7 +439,7 @@
             {{vl.show}}
           </mat-option>
         </mat-select>
-        <mat-error *ngIf="!shipmentData.detectionAssay">Please choose Detection Assay </mat-error>
+        <mat-error *ngIf="!shipmentData.detectionAssay">Choose Detection Assay </mat-error>
       </mat-form-field>
     </ion-col>  -->
   </ion-row>
@@ -449,7 +449,7 @@
       <mat-label>Extraction Assay Lot No. <span class="danger-text" *ngIf="isView=='true'">*</span></mat-label>
       <input matInput [(ngModel)]="shipmentData.extractionLotNumber"
         placeholder="Enter Extraction Assay Lot No." #extLotNo="ngModel" name="extLotNo" required
-        [disabled]="isView=='true'" data-alert="Please enter Extraction Assay Lot No." id="extractionLotNumber">
+        [disabled]="isView=='true'" data-alert="Enter Extraction Assay Lot No." id="extractionLotNumber">
       <mat-error *ngIf="!shipmentData.extractionLotNumber">
         Extraction Assay Lot No is required
       </mat-error>
@@ -462,7 +462,7 @@
       <mat-label>Detection Assay Lot No. <span class="danger-text" *ngIf="isView=='true'">*</span></mat-label>
       <input matInput [(ngModel)]="shipmentData.detectionLotNumber"
         placeholder="Enter Detection Assay Lot No." #detLotNo="ngModel" name="detLotNo" required
-        [disabled]="isView=='true'" data-alert="Please enter Detection Assay Lot No." id="detectionLotNumber">
+        [disabled]="isView=='true'" data-alert="Enter Detection Assay Lot No." id="detectionLotNumber">
       <mat-error
         *ngIf="!shipmentData.detectionLotNumber || (!shipmentData.detectionLotNumber  && isSubmitted)">
         Detection Assay Lot No is required
@@ -490,7 +490,7 @@
     <mat-label>Detection Assay Expiration Date <span class="danger-text" *ngIf="isView=='true'">*</span></mat-label>
     <input matInput [matDatepicker]="detAssayExpiryDate" #detExpDate="ngModel" name="detExpDate" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
       [(ngModel)]="shipmentData.detectionExpirationDate" placeholder="Choose Detection Assay Expiration Date" required
-      [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose Detection Assay Expiration Date" id="detectionExpirationDate"  >
+      [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose Detection Assay Expiration Date" id="detectionExpirationDate"  >
     <mat-datepicker-toggle matSuffix [for]="detAssayExpiryDate"></mat-datepicker-toggle>
     <ion-icon name="close"  *ngIf="isView=='false'" class="clearDateIcon" (click)="clearDecAssExpDate()"></ion-icon>
     <mat-datepicker #detAssayExpiryDate [disabled]="isView=='true'"></mat-datepicker>
@@ -509,7 +509,7 @@
         }</mat-label>
         <input matInput [matDatepicker]="respDate" placeholder="Choose Response Date"  #eidrespDate="ngModel" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
           name="eidrespDate" [(ngModel)]="shipmentData.responseDate" [min]="shipmentData.testReceiptDate"[required]="isPartiEditRespDate"
-          [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose Response Date" id="responseDate">
+          [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose Response Date" id="responseDate">
         <mat-datepicker-toggle matSuffix [for]="respDate"></mat-datepicker-toggle>
         @if (isView=='false') {
           <ion-icon name="close"  class="clearDateIcon" (click)="clearResponseDate()"></ion-icon>
@@ -529,7 +529,7 @@
           <span class="danger-text">*</span>
         }</mat-label>
         <mat-select [(ngModel)]="shipmentData.modeOfReceipt" #receiptmode="ngModel" name="receiptmode"
-          [required]="isPartiEditModeRec" [disabled]="isView=='true'" data-alert="Please select Mode Of Receipt" id="modeOfReceipt">
+          [required]="isPartiEditModeRec" [disabled]="isView=='true'" data-alert="Select Mode of Receipt" id="modeOfReceipt">
           <mat-option>--Select--</mat-option>
           @for (item of shipmentData.modeOfReceiptDropdown; track item) {
             <mat-option [value]="item.value">
@@ -538,7 +538,7 @@
           }
         </mat-select>
         @if (!shipmentData.modeOfReceipt && isPartiEditModeRec) {
-          <mat-error>Please choose the Mode Of Receipt
+          <mat-error>Choose the Mode of Receipt
           </mat-error>
         }
       </mat-form-field>
@@ -573,7 +573,7 @@
         }</mat-label>
         <input matInput [matDatepicker]="qcDatePicker" [(ngModel)]="qcDate" placeholder="Choose QC Date" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
           [required]="isQCDoneShow && qcDone=='yes'" name="eidQcDate" #eidQcDate="ngModel"
-          [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose QC Date" id="qcDate">
+          [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose QC Date" id="qcDate">
         <mat-datepicker-toggle matSuffix [for]="qcDatePicker"></mat-datepicker-toggle>
         @if (isView=='false') {
           <ion-icon name="close" class="clearDateIcon" (click)="clearQCDate()"></ion-icon>
@@ -590,9 +590,9 @@
           <span class="danger-text">*</span>
         }</mat-label>
         <input matInput [(ngModel)]="qcDoneBy" name="eidqcDoneBy" #eidqcDoneBy="ngModel"
-          placeholder="Enter QC Done by" [required]="isQCDoneShow && qcDone=='yes'" [disabled]="isView=='true'" data-alert="Please enter QC Done By" id="qcDoneBy">
+          placeholder="Enter QC Done by" [required]="isQCDoneShow && qcDone=='yes'" [disabled]="isView=='true'" data-alert="Enter QC Done By" id="qcDoneBy">
         @if (!qcDoneBy) {
-          <mat-error>Please enter QC done by</mat-error>
+          <mat-error>Enter QC done by</mat-error>
         }
       </mat-form-field>
     </ion-col>
@@ -670,7 +670,7 @@
                               }
                             </mat-select>
                             @if (ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.yourResults[i]) {
-                              <mat-error>Please
+                              <mat-error>
                               Enter {{ptPanelData.resultsTextData[1]}}</mat-error>
                             }
                           </mat-form-field>
@@ -685,7 +685,7 @@
                             placeholder="Enter HIV CT/OD" name="hivCTOD[{{i}}]" #hivCTOD="ngModel"
                             >
                           <!-- [required]="ptPanelData.sampleTextData.mandatory[i]==true" -->
-                          <!-- <mat-error *ngIf="ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.hivCtOd[i]">Please Enter
+                          <!-- <mat-error *ngIf="ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.hivCtOd[i]">Enter
                         {{ptPanelData.resultsTextData[2]}}</mat-error>
                         [ngClass]="{ 'mat-form-field-invalid':ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.hivCtOd[i],'mat-form-field-valid': ptPanelData.sampleTextData.mandatory[i]==false}" -->
                       </mat-form-field>
@@ -701,7 +701,7 @@
                           placeholder="Enter IC/QS Values" name="icQsValues[{{i}}]" #icQsValues="ngModel"
                           >
                         <!-- [required]="ptPanelData.sampleTextData.mandatory[i]==true" -->
-                        <!-- <mat-error *ngIf="ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.IcQsValues[i]">Please
+                        <!-- <mat-error *ngIf="ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.IcQsValues[i]">
                       Enter {{ptPanelData.resultsTextData[3]}}</mat-error> -->
                     </mat-form-field>
                   </ion-col>
@@ -733,7 +733,7 @@
             }
           </mat-select>
           @if (ptPanelNotTested && !ptPanelData.vlNotTestedReason) {
-            <mat-error>Please choose the Reason for not testing
+            <mat-error>Choose the Reason for not testing
             </mat-error>
           }
         </mat-form-field>
@@ -749,7 +749,7 @@
           #eidPtNotTestedComments="ngModel" [(ngModel)]="ptPanelData.ptNotTestedComments"
         [disabled]="isView=='true'" [required]="ptPanelNotTested"></textarea>
         @if (ptPanelNotTested && !ptPanelData.ptNotTestedComments) {
-          <mat-error>Please Enter Your Comments
+          <mat-error>Enter your comments
           </mat-error>
         }
       </mat-form-field>
@@ -763,7 +763,7 @@
           #eidPtNotSupportComments="ngModel" [disabled]="isView=='true'"
         [(ngModel)]="ptPanelData.ptSupportComments"></textarea>
         <!-- [required]="ptPanelNotTested" -->
-        <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Please Enter Your Comments
+        <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Enter your comments
       </mat-error> -->
     </mat-form-field>
   </ion-col>

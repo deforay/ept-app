@@ -145,7 +145,7 @@ export class ProfilePage implements OnInit {
                 }
 
               }, (err) => {
-                this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+                this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
               });
           }
         })
@@ -155,7 +155,7 @@ export class ProfilePage implements OnInit {
 
   async updateProfile(profilePageForm: NgForm) {
     if (this.network.type == 'none') {
-      this.alertService.presentAlert('Alert', "You are offline.Please connect with online");
+      this.alertService.presentAlert('Alert', "You are offline. Connect to the internet.");
     } else {
       if (profilePageForm.valid) {
 
@@ -163,7 +163,7 @@ export class ProfilePage implements OnInit {
          
           const alert = await this.alertController.create({
             header: "Alert",
-            subHeader: "Please note that your primary email is used to login to ePT. If you change and verify it, the new email id will become your login id",
+            subHeader: "Your primary email is your ePT login. If you change and verify it, the new email becomes your login.",
             message: "",
             mode: "ios",
             buttons: [{
@@ -219,7 +219,7 @@ export class ProfilePage implements OnInit {
         this.alertService.presentAlert('Alert', result["message"]);
       }
     }, (err) => {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
     });
 
   }

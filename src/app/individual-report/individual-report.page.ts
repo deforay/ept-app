@@ -74,7 +74,7 @@ search:any;
     try {
       await this.reportFiles.downloadAndOpen(downloadUrl, ROOT_DIRECTORY + '/' + INDIVIDUAL_REPORTS_DIRECTORY, fileName);
     } catch (error) {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
       console.log(error);
     } finally {
       loading.dismiss();
@@ -110,7 +110,7 @@ search:any;
           }, (err) => {
             this.skeltonArray = [];
             this.showNoData = true;
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
           });
       }
     });
@@ -129,7 +129,7 @@ search:any;
         setTimeout(() => {
           this.storage.get('individualrepALert').then((result) => {
             if (result == true) {
-              this.alertService.presentAlert("Alert", "Your device is not connected to internet. Please turn on mobile data/ connect to wifi to view report.", "individualReportAlert");
+              this.alertService.presentAlert("Alert", "Your device is not connected to the internet. To view the report, turn on mobile data or Wi-Fi.", "individualReportAlert");
               this.storage.set("individualrepALert", false);
             }
           })
@@ -146,7 +146,7 @@ search:any;
     })
 
     if (this.networkType == "none") {
-      this.alertService.presentAlert("Alert", "Your device is not connected to internet. Please turn on mobile data/ connect to wifi to view report.", "reportModule");
+      this.alertService.presentAlert("Alert", "Your device is not connected to the internet. To view the report, turn on mobile data or Wi-Fi.", "reportModule");
     } else {
       this.getOnlineIndividualReports();
     }

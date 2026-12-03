@@ -462,7 +462,7 @@ oldContactEmail:any="";
       const alert = await this.alertController.create({
         header: "Alert",
         mode: "ios",
-        message: "Do you want to change Lab Director Mail?",
+        message: "Do you want to change the Lab Director Email?",
         buttons: [
           {
             text: "OK",
@@ -495,7 +495,7 @@ oldContactEmail:any="";
         const alert = await this.alertController.create({
         header: 'Alert',
         mode: "ios",
-        message: 'Do you want to change contact person Mail?',
+        message: 'Do you want to change the Contact Person Email?',
         buttons: [{
         text: 'OK',
         handler: () => { 
@@ -607,56 +607,56 @@ oldContactEmail:any="";
         if (!this.testReceiptDate) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Test Receipt Date"
+            "Choose the Test Receipt Date"
           );
         } else if (!this.sampleRhdDate && !this.ptPanelTest) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Sample Rehydration Date"
+            "Choose the Sample Rehydration Date"
           );
         } else if (!this.testDate) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Testing Date"
+            "Choose the Testing Date"
           );
         }
          else if (!this.vlassay) {
           this.alertService.presentAlert(
             "Alert",
-            "Please select the Viral Load Assay"
+            "Select the Viral Load Assay"
           );
         } 
         else if (this.isSelectedOther && !this.othervlassay) {
           this.alertService.presentAlert(
             "Alert",
-            "Please specify Other Assay Name"
+            "Enter the Other Assay Name"
           );
         } 
         // else if (!this.assayExpDate) {
         //   this.alertService.presentAlert(
         //     "Alert",
-        //     "Please choose the Assay Expiration Date"
+        //     "Choose the Assay Expiration Date"
         //   );
         // } else if (!this.assayLotNo) {
         //   this.alertService.presentAlert(
         //     "Alert",
-        //     "Please enter Assay Lot Number"
+        //     "Enter Assay Lot Number"
         //   );
         // } 
         else if (this.validResponseDate == false) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Response Date"
+            "Choose the Response Date"
           );
         } else if (this.validModeOfRec == false) {
           this.alertService.presentAlert(
             "Alert",
-            "Please select the Mode of Receipt"
+            "Select the Mode of Receipt"
           );
         } else if (this.isQCDoneShow && !this.qcDate) {
-          this.alertService.presentAlert("Alert", "Please choose the QC Date");
+          this.alertService.presentAlert("Alert", "Choose the QC Date");
         } else if (this.isQCDoneShow && !this.qcDoneBy) {
-          this.alertService.presentAlert("Alert", "Please enter QC Done By");
+          this.alertService.presentAlert("Alert", "Enter QC Done By");
         } else {
         }
       }
@@ -724,7 +724,7 @@ oldContactEmail:any="";
               this.isValidPTPanel = false;
               this.alertService.presentAlert(
                 "Alert",
-                "Please enter the viral load for the sample " +
+                "Enter the viral load for the sample " +
                   this.ptPanelTestData["controlArray"].label[index]
               );
               // break;
@@ -761,13 +761,13 @@ oldContactEmail:any="";
           if (!this.ptPanelNotTestData["vlNotTestedReason"]) {
             this.alertService.presentAlert(
               "Alert",
-              "Please choose the " +
+              "Choose the " +
                 this.ptPanelNotTestData["ptNotTestedReasonLabel"]
             );
           } else if (!this.ptPanelNotTestData["ptNotTestedComments"]) {
             this.alertService.presentAlert(
               "Alert",
-              "Please enter " +
+              "Enter " +
                 this.ptPanelNotTestData["ptNotTestedCommentsLabel"]
             );
           } else {
@@ -803,12 +803,12 @@ oldContactEmail:any="";
         if (!this.supReview) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Supervisor Review"
+            "Choose the Supervisor Review"
           );
         } else if (this.supReview == "yes" && !this.supName) {
           this.alertService.presentAlert(
             "Alert",
-            "Please enter the Supervisor Name"
+            "Enter the Supervisor Name"
           );
         }
       }
@@ -1392,7 +1392,7 @@ oldContactEmail:any="";
           (err) => {
             this.alertService.presentAlert(
               "Alert",
-              "Something went wrong.Please try again later"
+              "Something went wrong. Try again later."
             );
           }
         );

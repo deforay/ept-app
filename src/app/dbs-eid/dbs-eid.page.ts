@@ -149,7 +149,7 @@ oldContactEmail:any="";
         const alert = await this.alertController.create({
         header: 'Alert',
         mode: "ios",
-        message: 'Do you want to change Contact Person Mail?',
+        message: 'Do you want to change the Contact Person Email?',
         buttons: [{
         text: 'OK',
         handler: () => { 
@@ -178,7 +178,7 @@ oldContactEmail:any="";
         const alert = await this.alertController.create({
         header: 'Alert',
         mode: "ios",
-        message: 'Do you want to change Lab Director Mail?',
+        message: 'Do you want to change the Lab Director Email?',
         buttons: [{
         text: 'OK',
         handler: () => { 
@@ -758,7 +758,7 @@ oldContactEmail:any="";
               ) {
                 this.alertService.presentAlert(
                   "Alert",
-                  "Please select your result for the sample " + elementLabel
+                  "Select your result for the sample " + elementLabel
                 );
                 throw BreakException;
               }
@@ -782,12 +782,12 @@ oldContactEmail:any="";
           if (!this.ptPanelData["vlNotTestedReason"]) {
             this.alertService.presentAlert(
               "Alert",
-              "Please choose the " + this.ptPanelData["vlNotTestedReasonText"]
+              "Choose the " + this.ptPanelData["vlNotTestedReasonText"]
             );
           } else if (!this.ptPanelData["ptNotTestedComments"]) {
             this.alertService.presentAlert(
               "Alert",
-              "Please enter " + this.ptPanelData["ptNotTestedCommentsText"]
+              "Enter " + this.ptPanelData["ptNotTestedCommentsText"]
             );
           } else {
           }
@@ -845,7 +845,7 @@ oldContactEmail:any="";
         if (!this.otherInfoData["supervisorReview"]) {
           this.alertService.presentAlert(
             "Alert",
-            "Please choose the Supervisor Review"
+            "Choose the Supervisor Review"
           );
         } else if (
           this.otherInfoData["supervisorReview"] == "yes" &&
@@ -853,7 +853,7 @@ oldContactEmail:any="";
         ) {
           this.alertService.presentAlert(
             "Alert",
-            "Please enter the Supervisor Name"
+            "Enter the Supervisor Name"
           );
         }
       }
@@ -931,7 +931,7 @@ oldContactEmail:any="";
         } else {
           this.alertService.presentAlert(
             "Alert",
-            "Testing Date has to come after the Shipment Receipt Date"
+            "Testing Date must be after the Shipment Receipt Date"
           );
           this.isValidTestingDate = false;
           return false;
@@ -1181,7 +1181,7 @@ oldContactEmail:any="";
         } else {
           this.alertService.presentAlert(
             "Alert",
-            "Testing Date has to come after the Shipment Receipt Date"
+            "Testing Date must be after the Shipment Receipt Date"
           );
           this.isValidTestingDate = false;
           return false;
@@ -1371,7 +1371,7 @@ oldContactEmail:any="";
             (err) => {
               this.alertService.presentAlert(
                 "Alert",
-                "Something went wrong.Please try again later"
+                "Something went wrong. Try again later."
               );
             }
           );

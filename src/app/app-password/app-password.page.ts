@@ -155,7 +155,7 @@ export class AppPasswordPage implements OnInit {
           loading.dismiss();
           this.alertService.presentAlert(
             "Success",
-            "App PIN number created successfully"
+            "PIN created"
           );
           this.storage.set("bindLocalFilterJSON", []);
           this.storage.set("filterValuesJSON", []);
@@ -168,7 +168,7 @@ export class AppPasswordPage implements OnInit {
       } else if (pin.length == 4 && this.confirmAppPin != this.createAppPin) {
         this.alertService.presentAlert(
           "Alert",
-          "Confirm PIN number does not match with create PIN number."
+          "The two PINs do not match."
         );
         this.ngConfirmPinInput.setValue("");
         this.confirmAppPin = "";
@@ -236,7 +236,7 @@ export class AppPasswordPage implements OnInit {
         setTimeout(() => {
           loading.dismiss();
           this.toastService.presentToastWithOptions(
-            "Fingerprint verified successfully"
+            "Fingerprint verified"
           );
           this.storage.set("bindLocalFilterJSON", []);
           this.storage.set("filterValuesJSON", []);
@@ -249,7 +249,7 @@ export class AppPasswordPage implements OnInit {
       })
       .catch((error: any) => {
         console.log(error);
-        alert("FingerPrint Authentication canceled!");
+        this.alertService.presentAlert("Fingerprint", "Fingerprint setup was canceled. Create a PIN instead.");
       });
   }
   checkFingerprintAvaiablity() {

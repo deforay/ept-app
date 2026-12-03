@@ -95,7 +95,7 @@ export class ForgotPasswordPage implements OnInit {
 
   forgotPassword() {
     if (this.network.type == 'none') {
-      this.alertService.presentAlert("Alert", "You are offline.Please connect with online");
+      this.alertService.presentAlert("Alert", "You are offline. Connect to the internet.");
     } else {
       this.storage.get('appVersionNumber').then((appVersionNumber) => {
         if (appVersionNumber) {
@@ -108,11 +108,11 @@ export class ForgotPasswordPage implements OnInit {
             this.CrudServiceService.postData('/api/login/forget-password', forgotPwdJSON)
               .then((result) => {
               
-                  this.alertService.presentAlert('ePT',"We have received your password reset request.<br>If the email id you entered is registered on the system, you will receive an email with password reset instructions.<br> Please reach out to the PT provider for support or queries.");
+                  this.alertService.presentAlert('ePT',"We have received your password reset request.<br>If the email address is registered, you receive an email with password reset instructions.<br>For support, contact your PT provider.");
 
               }, (err) => {
 
-                this.alertService.presentAlert('Alert','Something went wrong.Please try again later');
+                this.alertService.presentAlert('Alert','Something went wrong. Try again later.');
                 
               });
           }

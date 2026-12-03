@@ -123,7 +123,7 @@ export class ShipmentFilterComponent implements OnInit {
           }
         }, (err) => {
           if (this.networkType != 'none') {
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
           }
         })
       }

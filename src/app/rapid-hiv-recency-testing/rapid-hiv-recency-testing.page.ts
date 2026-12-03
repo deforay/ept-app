@@ -447,15 +447,15 @@ export class RapidHIVRecencyTestingPage implements OnInit {
         try {
           this.ptPanelData['sampleTextData'].label.forEach((elementLabel, index) => {
             if (this.ptPanelData['sampleTextData'].controlLine[index] == "" && this.ptPanelData['sampleTextData'].mandatory[index] == true) {
-              this.alertService.presentAlert('Alert', 'Please select the control line for the sample ' + elementLabel);
+              this.alertService.presentAlert('Alert', 'Select the control line for the sample ' + elementLabel);
               throw BreakException;
             }
             if (this.ptPanelData['sampleTextData'].diagnosisLine[index] == "" && this.ptPanelData['sampleTextData'].mandatory[index] == true) {
-              this.alertService.presentAlert('Alert', 'Please select the diagnosis line for the sample ' + elementLabel);
+              this.alertService.presentAlert('Alert', 'Select the diagnosis line for the sample ' + elementLabel);
               throw BreakException;
             }
             if (this.ptPanelData['sampleTextData'].longtermLine[index] == "" && this.ptPanelData['sampleTextData'].mandatory[index] == true) {
-              this.alertService.presentAlert('Alert', 'Please select the long term line for the sample ' + elementLabel);
+              this.alertService.presentAlert('Alert', 'Select the long term line for the sample ' + elementLabel);
               throw BreakException;
             }
           })
@@ -471,9 +471,9 @@ export class RapidHIVRecencyTestingPage implements OnInit {
         if (params == 'next' || (params == 'submit' && this.validShipmentDetails)) {
           this.isValidPTPanel = false;
           if (!this.ptPanelData['vlNotTestedReason']) {
-            this.alertService.presentAlert('Alert', "Please choose the " + this.ptPanelData['vlNotTestedReasonText']);
+            this.alertService.presentAlert('Alert', "Choose the " + this.ptPanelData['vlNotTestedReasonText']);
           } else if (!this.ptPanelData['ptNotTestedComments']) {
-            this.alertService.presentAlert('Alert', "Please enter " + this.ptPanelData['ptNotTestedCommentsText']);
+            this.alertService.presentAlert('Alert', "Enter " + this.ptPanelData['ptNotTestedCommentsText']);
           } else {
 
           }
@@ -525,9 +525,9 @@ export class RapidHIVRecencyTestingPage implements OnInit {
       this.otherInfoValid = false;
       if (params == 'next' || (params == 'submit' && this.validShipmentDetails && this.isValidPTPanel)) {
         if (!this.otherInfoData['supervisorReview']) {
-          this.alertService.presentAlert('Alert', "Please choose the Supervisor Review");
+          this.alertService.presentAlert('Alert', "Choose the Supervisor Review");
         } else if (this.otherInfoData['supervisorReview'] == 'yes' && !this.otherInfoData['supervisorName']) {
-          this.alertService.presentAlert('Alert', "Please enter the Supervisor Name");
+          this.alertService.presentAlert('Alert', "Enter the Supervisor Name");
         }
       }
     } else {
@@ -584,7 +584,7 @@ export class RapidHIVRecencyTestingPage implements OnInit {
         if (new Date(this.shipmentData['shipmentTestingDate']) >= new Date(this.shipmentData['testReceiptDate'])) {
           this.isValidTestingDate = true;
         } else {
-          this.alertService.presentAlert('Alert', "Testing Date has to come after the Shipment Receipt Date");
+          this.alertService.presentAlert('Alert', "Testing Date must be after the Shipment Receipt Date");
           this.isValidTestingDate = false;
           return false;
         }
@@ -755,7 +755,7 @@ export class RapidHIVRecencyTestingPage implements OnInit {
         if (new Date(this.shipmentData['shipmentTestingDate']) >= new Date(this.shipmentData['testReceiptDate'])) {
           this.isValidTestingDate = true;
         } else {
-          this.alertService.presentAlert('Alert', "Testing Date has to come after the Shipment Receipt Date");
+          this.alertService.presentAlert('Alert', "Testing Date must be after the Shipment Receipt Date");
           this.isValidTestingDate = false;
           return false;
         }
@@ -882,7 +882,7 @@ export class RapidHIVRecencyTestingPage implements OnInit {
               this.alertService.presentAlert('Alert', result["message"]);
             }
           }, (err) => {
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
           });
         }
       }
