@@ -9,7 +9,8 @@ import { MaterialModule } from './material.module';
 //providers
 import { ToastService, LoaderService, AlertService } from '../app/service/providers';
 import { provideHttpClient, withXhr } from '@angular/common/http';
-import { IonicStorageModule, Storage } from '@ionic/storage-angular';
+import { IonicStorageModule, Storage, StorageConfigToken } from '@ionic/storage-angular';
+import { AppStorage } from '../app/service/storage/app-storage';
 import { NetworkService } from '../app/service/network.service';
 import { CrudServiceService } from '../app/service/crud/crud-service.service';
 import { LocalShipmentFormService } from '../app/service/localShipmentForm/local-shipment-form.service';
@@ -34,6 +35,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
   providers: [
     provideIonicAngular(),
     provideHttpClient(withXhr()),
+    // AppStorage keeps the PIN and the login data in encrypted storage.
+    { provide: Storage, useFactory: () => new AppStorage(inject(StorageConfigToken)) },
     // @ionic/storage 3+ opens its backing store lazily; open it before any
     // component or service issues a get/set.
     provideAppInitializer(() => inject(Storage).create()),
