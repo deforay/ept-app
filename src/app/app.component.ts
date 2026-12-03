@@ -171,7 +171,7 @@ export class AppComponent {
 
             if (this.router.url === '/login' || this.router.url === '/change-password' || this.router.url === '/all-pt-schemes' || this.router.url === '/individual-report' || this.router.url === '/summary-report' || this.router.url === '/profile') {
 
-              this.alertService.presentAlertConfirm('ePT', '', "Are you sure want to exit?", 'No', 'Yes', 'appExitAlert');
+              this.alertService.presentAlertConfirm('ePT', '', "Are you sure you want to exit?", 'No', 'Yes', 'appExitAlert');
 
             } else if (this.router.url === '/dts-hiv-serology' || this.router.url === '/dts-hiv-viralload' || this.router.url === '/dbs-eid' || this.router.url === '/rapid-hiv-recency-testing') {
 
@@ -185,7 +185,7 @@ export class AppComponent {
 
                     );
                   } else {
-                    this.alertService.presentAlertConfirm('ePT', '', "Are you sure want to exit?", 'No', 'Yes', 'formExitAlert');
+                    this.alertService.presentAlertConfirm('ePT', '', "Are you sure you want to exit?", 'No', 'Yes', 'formExitAlert');
                     // this.router.navigate(['/all-pt-schemes'], {
                     //     replaceUrl: true
                     //   }
@@ -292,8 +292,8 @@ export class AppComponent {
   }
 
   logout() {
-    // this.alertService.presentAlertConfirm('Logout', '', 'Are you sure you want to logout?', 'Server Logout', 'Close App', 'logoutAlert');
-    this.alertService.presentAlertMultipleButtons('Logout', '', 'Are you sure you want to logout?', 'Cancel',' Yes (requires internet to login again)', 'No, just exit app', 'logoutAlert');
+    // this.alertService.presentAlertConfirm('Logout', '', 'Are you sure you want to log out?', 'Server Logout', 'Close App', 'logoutAlert');
+    this.alertService.presentAlertMultipleButtons('Logout', '', 'Are you sure you want to log out?', 'Cancel',' Yes (you need internet to log in again)', 'No, just exit app', 'logoutAlert');
     this.selectedIndex = 0;
   }
 
@@ -301,7 +301,7 @@ export class AppComponent {
     // Reset the content nav to have just this page
     // we wouldn't want the back button to show in this scenario
     if (page.title == 'Log Out') {
-      this.alertService.presentAlertConfirm('Logout', '', 'Are you sure you want to logout?', 'No', 'Yes', 'logoutAlert');
+      this.alertService.presentAlertConfirm('Logout', '', 'Are you sure you want to log out?', 'No', 'Yes', 'logoutAlert');
     } else {}
   }
 }

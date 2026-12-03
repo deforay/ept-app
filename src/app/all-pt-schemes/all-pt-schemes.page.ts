@@ -377,7 +377,7 @@ search:any;
                                 if (this.networkType != "none") {
                                   this.alertService.presentAlert(
                                     "Alert",
-                                    "Something went wrong.Please try again later."
+                                    "Something went wrong. Try again later."
                                   );
                                 }
                               }
@@ -406,7 +406,7 @@ search:any;
                   if (this.networkType != "none") {
                     this.alertService.presentAlert(
                       "Alert",
-                      "Something went wrong.Please try again later"
+                      "Something went wrong. Try again later."
                     );
                   }
                 }
@@ -432,7 +432,7 @@ search:any;
             if (this.networkType != "none") {
               this.alertService.presentAlert(
                 "Alert",
-                "Something went wrong.Please try again later"
+                "Something went wrong. Try again later."
               );
             }
           }
@@ -904,7 +904,7 @@ search:any;
     try {
       await this.reportFiles.downloadAndOpen(downloadUrl, ROOT_DIRECTORY + '/' + SHIPMENTS_REPORTS_DIRECTORY, fileName);
     } catch (error) {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
       console.log(error);
     } finally {
       loading.dismiss();

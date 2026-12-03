@@ -142,7 +142,7 @@ this.storage.get("appPin").then((pin) => {
             setTimeout(() => {
               loading.dismiss();
               this.toastService.presentToastWithOptions(
-                "Pin verified successfully"
+                "PIN verified"
               );
               this.storage.set("bindLocalFilterJSON", []);
               this.storage.set("filterValuesJSON", []);
@@ -166,7 +166,7 @@ this.storage.get("appPin").then((pin) => {
             this.alertService.presentAlertConfirm(
               "Alert",
               "",
-              "Your PIN is incorrect.Click try again if you remember the PIN or login to reset your PIN",
+              "Your PIN is incorrect. To try again, tap Try Again. To reset your PIN, tap Login.",
               "Try Again",
               "Login",
               "invalidPIN"
@@ -225,7 +225,7 @@ this.storage.get("appPin").then((pin) => {
         setTimeout(() => {
           loading.dismiss();
           this.toastService.presentToastWithOptions(
-            "Fingerprint verified successfully"
+            "Fingerprint verified"
           );
           this.storage.set("bindLocalFilterJSON", []);
           this.storage.set("filterValuesJSON", []);
@@ -249,11 +249,11 @@ this.storage.get("appPin").then((pin) => {
       .catch((error: any) => {
         console.log(error);
         this.showbutton = true;
-        alert("FingerPrint Authentication canceled!");
+        this.alertService.presentAlert("Fingerprint", "Fingerprint login was canceled. Enter your PIN.");
         // this.alertService.presentAlertConfirm(
         //       "Alert",
         //       "",
-        //       "Your Fingerprint is not verified.Click try again or use login to use pin",
+        //       "Your fingerprint is not verified. To try again, tap Try Again. To use a PIN, tap Login.",
         //       "Try Again",
         //       "Login",
         //       "invalidFingerprint"
@@ -299,7 +299,7 @@ this.storage.get("appPin").then((pin) => {
         setTimeout(() => {
           loading.dismiss();
           this.toastService.presentToastWithOptions(
-            "Fingerprint verified successfully"
+            "Fingerprint verified"
           );
           this.storage.set("bindLocalFilterJSON", []);
           this.storage.set("filterValuesJSON", []);
@@ -323,7 +323,7 @@ this.storage.get("appPin").then((pin) => {
       .catch((error: any) => {
         console.log(error);
         this.showbutton = true;
-        alert("FingerPrint Authentication canceled!");
+        this.alertService.presentAlert("Fingerprint", "Fingerprint login was canceled. Enter your PIN.");
       });
   }
   gotoAppPassPage(){

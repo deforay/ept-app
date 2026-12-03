@@ -70,7 +70,7 @@ export class SummaryReportPage implements OnInit {
     try {
       await this.reportFiles.downloadAndOpen(downloadUrl, ROOT_DIRECTORY + '/' + SUMMARY_REPORTS_DIRECTORY, fileName);
     } catch (error) {
-      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
       console.log(error);
     } finally {
       loading.dismiss();
@@ -107,7 +107,7 @@ export class SummaryReportPage implements OnInit {
           }, (err) => {
             this.skeltonArray = [];
             this.showNoData=true;
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
           });
       }
     });
@@ -123,7 +123,7 @@ export class SummaryReportPage implements OnInit {
         setTimeout(() => {
           this.storage.get('summaryrepALert').then((result) => {
             if (result == true) {
-              this.alertService.presentAlert("Alert", "Your device is not connected to internet. Please turn on mobile data/ connect to wifi to view report.", "summaryReportAlert");
+              this.alertService.presentAlert("Alert", "Your device is not connected to the internet. To view the report, turn on mobile data or Wi-Fi.", "summaryReportAlert");
               this.storage.set("summaryrepALert", false); 
             }
           })
@@ -140,7 +140,7 @@ export class SummaryReportPage implements OnInit {
     })
 
     if (this.networkType == "none") {
-      this.alertService.presentAlert("Alert", "Your device is not connected to internet. Please turn on mobile data/ connect to wifi to view report.", "reportModule");
+      this.alertService.presentAlert("Alert", "Your device is not connected to the internet. To view the report, turn on mobile data or Wi-Fi.", "reportModule");
     } else {
       this.getOnlineSummaryReports();
     }

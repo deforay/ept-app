@@ -570,9 +570,9 @@ export class covid19Page implements OnInit {
         if (params == 'next' || (params == 'submit' && this.isValidShipmentDetails)) {
           this.isValidPTPanel = false;
           if (!this.ptPanelData['vlNotTestedReason']) {
-            this.alertService.presentAlert('Alert', "Please choose the " + this.ptPanelData['vlNotTestedReasonText']);
+            this.alertService.presentAlert('Alert', "Choose the " + this.ptPanelData['vlNotTestedReasonText']);
           } else if (!this.ptPanelData['ptNotTestedComments']) {
-            this.alertService.presentAlert('Alert', "Please enter " + this.ptPanelData['ptNotTestedCommentsText']);
+            this.alertService.presentAlert('Alert', "Enter " + this.ptPanelData['ptNotTestedCommentsText']);
           } else {
 
           }
@@ -645,9 +645,9 @@ export class covid19Page implements OnInit {
       this.isValidOtherInfoPanel = false;
       if (param == 'next' || (param == 'submit' && this.isValidShipmentDetails && this.isValidTestTypePanel)) {
         if (!this.supReview) {
-          this.alertService.presentAlert('Alert', "Please choose the Supervisor Review");
+          this.alertService.presentAlert('Alert', "Choose the Supervisor Review");
         } else if (this.supReview == 'yes' && !this.supervisorName) {
-          this.alertService.presentAlert('Alert', "Please enter the Supervisor Name");
+          this.alertService.presentAlert('Alert', "Enter the Supervisor Name");
         }
       }
     } else {
@@ -1200,7 +1200,7 @@ export class covid19Page implements OnInit {
               this.alertService.presentAlert('Alert', result["message"]);
             }
           }, (err) => {
-            this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
           });
         }
       }

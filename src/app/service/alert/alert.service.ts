@@ -176,7 +176,7 @@ async confirmEmailAlert(){
   const alert = await this.alertController.create({
         header: 'Alert',
         mode: "ios",
-        message: 'Do you want to change Lab Director Mail?',
+        message: 'Do you want to change the Lab Director Email?',
         buttons: [{
         text: 'OK',
         handler: () => {

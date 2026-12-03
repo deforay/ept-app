@@ -12,7 +12,7 @@
   }
 
   @if (isViewPage==false) {
-    <p  class="infoMsg">Please review and verify your result submission</p>
+    <p  class="infoMsg">Check your result, then tap Confirm.</p>
   }
 
   <mat-accordion class="example-headers-align">
@@ -225,7 +225,7 @@
                   </mat-label>
                   <input matInput [matDatepicker]="testReceiptPicker"  class="datepicker-input"
                     [(ngModel)]="shipmentData.testReceiptDate" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}" [readonly]="isView!='true'" [disabled]="isView=='true'" #eidTestRecieptDate="ngModel"
-                    name="eidTestRecieptDate" placeholder="Choose Shipment Receipt Date" data-alert="Please choose Shipment Receipt Date" id="testReceiptDate" required>
+                    name="eidTestRecieptDate" placeholder="Choose Shipment Receipt Date" data-alert="Choose Shipment Receipt Date" id="testReceiptDate" required>
                   <mat-datepicker-toggle matSuffix [for]="testReceiptPicker"></mat-datepicker-toggle>
                   @if (isView=='false') {
                     <ion-icon name="close"  class="clearDateIcon" (click)="clearTestReceiptDate()"></ion-icon>
@@ -244,7 +244,7 @@
                   }</mat-label>
                   <input matInput [matDatepicker]="sampleRhdPicker" #eidSampleRehydrationDate="ngModel"
                     name="eidSampleRehydrationDate" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}" [(ngModel)]="shipmentData.sampleRehydrationDate"
-                    placeholder="Choose Sample Rehydration Date" [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose Sample Rehydration Date" id="sampleRehydrationDate" required>
+                    placeholder="Choose Sample Rehydration Date" [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose Sample Rehydration Date" id="sampleRehydrationDate" required>
                   <mat-datepicker-toggle matSuffix [for]="sampleRhdPicker"></mat-datepicker-toggle>
                   @if (isView=='false') {
                     <ion-icon name="close"  class="clearDateIcon" (click)="clearSampleRehydDate()"></ion-icon>
@@ -276,7 +276,7 @@
             <ion-col size="6" size-xs class="grid-input-col">
               <mat-form-field class="login-full-width grid-col-form" appearance="outline">
                 <mat-label>Assay Name </mat-label>
-                <mat-select [(ngModel)]="shipmentData.assayName" #assayName="ngModel" name="assayName" required [disabled]="isView=='true'" data-alert="Please select the Assay Name" id="assayName">
+                <mat-select [(ngModel)]="shipmentData.assayName" #assayName="ngModel" name="assayName" required [disabled]="isView=='true'" data-alert="Select the Assay Name" id="assayName">
                   <mat-option>--Select--</mat-option>
                   @for (item of shipmentData.recencyAssaySelectDropdown; track item) {
                     <mat-option [value]="item.value">
@@ -285,7 +285,7 @@
                   }
                 </mat-select>
                 @if (!shipmentData.assayName) {
-                  <mat-error>Please choose Assay Name </mat-error>
+                  <mat-error>Choose Assay Name </mat-error>
                 }
               </mat-form-field>
             </ion-col>
@@ -297,7 +297,7 @@
                   <span class="danger-text">*</span>
                 }</mat-label>
                 <input matInput [(ngModel)]="shipmentData.assayLotNumber"
-                  placeholder="Enter Assay Lot No." #assayLotNumber="ngModel" name="assayLotNumber" required [disabled]="isView=='true'" data-alert="Please enter Assay Lot No." id="assayLotNumber">
+                  placeholder="Enter Assay Lot No." #assayLotNumber="ngModel" name="assayLotNumber" required [disabled]="isView=='true'" data-alert="Enter Assay Lot No." id="assayLotNumber">
                 @if (!shipmentData.assayLotNumber) {
                   <mat-error>
                     Assay Lot No is required
@@ -333,7 +333,7 @@
                 }</mat-label>
                 <input matInput [matDatepicker]="respDate" placeholder="Choose Response Date"  #eidrespDate="ngModel" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
                   name="eidrespDate" [(ngModel)]="shipmentData.responseDate" [required]="isPartiEditRespDate"
-                  [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose Response Date" id="responseDate">
+                  [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose Response Date" id="responseDate">
                 <mat-datepicker-toggle matSuffix [for]="respDate"></mat-datepicker-toggle>
                 @if (isView=='false') {
                   <ion-icon name="close"  class="clearDateIcon" (click)="clearResponseDate()"></ion-icon>
@@ -353,7 +353,7 @@
                   <span class="danger-text">*</span>
                 }</mat-label>
                 <mat-select [(ngModel)]="shipmentData.modeOfReceipt" #receiptmode="ngModel" name="receiptmode"
-                  [required]="isPartiEditModeRec" [disabled]="isView=='true'" data-alert="Please select Mode Of Receipt" id="modeOfReceipt">
+                  [required]="isPartiEditModeRec" [disabled]="isView=='true'" data-alert="Select Mode of Receipt" id="modeOfReceipt">
                   <mat-option>--Select--</mat-option>
                   @for (item of shipmentData.modeOfReceiptDropdown; track item) {
                     <mat-option [value]="item.value">
@@ -362,7 +362,7 @@
                   }
                 </mat-select>
                 @if (!shipmentData.modeOfReceipt && isPartiEditModeRec) {
-                  <mat-error>Please choose the Mode Of Receipt
+                  <mat-error>Choose the Mode of Receipt
                   </mat-error>
                 }
               </mat-form-field>
@@ -397,7 +397,7 @@
                 }</mat-label>
                 <input matInput [matDatepicker]="qcDatePicker" [(ngModel)]="qcDate" placeholder="Choose QC Date" [ngStyle]="{'color':isView === 'true'? 'rgba(0,0,0,.38)' : 'rgba(0,0,0,.87)'}"
                   [required]="isQCDoneShow && qcDone=='yes'" name="eidQcDate" #eidQcDate="ngModel"
-                  [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Please choose QC Date" id="qcDate">
+                  [readonly]="isView!='true'" [disabled]="isView=='true'" data-alert="Choose QC Date" id="qcDate">
                 <mat-datepicker-toggle matSuffix [for]="qcDatePicker"></mat-datepicker-toggle>
                 @if (isView=='false') {
                   <ion-icon name="close" class="clearDateIcon" (click)="clearQCDate()"></ion-icon>
@@ -414,9 +414,9 @@
                   <span class="danger-text">*</span>
                 }</mat-label>
                 <input matInput [(ngModel)]="qcDoneBy" name="eidqcDoneBy" #eidqcDoneBy="ngModel"
-                  placeholder="Enter QC Done by" [required]="isQCDoneShow && qcDone=='yes'" [disabled]="isView=='true'" data-alert="Please enter QC Done By" id="qcDoneBy">
+                  placeholder="Enter QC Done by" [required]="isQCDoneShow && qcDone=='yes'" [disabled]="isView=='true'" data-alert="Enter QC Done By" id="qcDoneBy">
                 @if (!qcDoneBy) {
-                  <mat-error>Please enter QC done by</mat-error>
+                  <mat-error>Enter QC done by</mat-error>
                 }
               </mat-form-field>
             </ion-col>
@@ -494,7 +494,7 @@
                               }
                             </mat-select>
                             @if (ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.controlLine[i]) {
-                              <mat-error>Please
+                              <mat-error>
                               Enter {{ptPanelData.resultsTextData[1]}}</mat-error>
                             }
                           </mat-form-field>
@@ -519,7 +519,7 @@
                               }
                             </mat-select>
                             @if (ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.diagnosisLine[i]) {
-                              <mat-error>Please
+                              <mat-error>
                               Enter {{ptPanelData.resultsTextData[2]}}</mat-error>
                             }
                           </mat-form-field>
@@ -544,7 +544,7 @@
                               }
                             </mat-select>
                             @if (ptPanelData.sampleTextData.mandatory[i]==true && !ptPanelData.samples.longtermLine[i]) {
-                              <mat-error>Please
+                              <mat-error>
                               Enter {{ptPanelData.resultsTextData[3]}}</mat-error>
                             }
                           </mat-form-field>
@@ -597,7 +597,7 @@
                 }
               </mat-select>
               @if (ptPanelNotTested && !ptPanelData.vlNotTestedReason) {
-                <mat-error>Please choose the Reason for not testing
+                <mat-error>Choose the Reason for not testing
                 </mat-error>
               }
             </mat-form-field>
@@ -613,7 +613,7 @@
               #eidPtNotTestedComments="ngModel" [(ngModel)]="ptPanelData.ptNotTestedComments"
             [disabled]="isView=='true'" [required]="ptPanelNotTested"></textarea>
             @if (ptPanelNotTested && !ptPanelData.ptNotTestedComments) {
-              <mat-error>Please Enter Your Comments
+              <mat-error>Enter your comments
               </mat-error>
             }
           </mat-form-field>
@@ -627,7 +627,7 @@
               #eidPtNotSupportComments="ngModel" [disabled]="isView=='true'"
             [(ngModel)]="ptPanelData.ptSupportComments"></textarea>
             <!-- [required]="ptPanelNotTested" -->
-            <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Please Enter Your Comments
+            <!-- <mat-error *ngIf="ptPanelNotTested && !ptPanelData.ptSupportComments">Enter your comments
           </mat-error> -->
         </mat-form-field>
       </ion-col>

@@ -110,7 +110,7 @@ export class ChangePasswordPage implements OnInit {
   changePassword() {
 
     if (this.network.type == 'none') {
-      this.alertService.presentAlert('Alert', "You are offline.Please connect with online");
+      this.alertService.presentAlert('Alert', "You are offline. Connect to the internet.");
     } else {
 
       if (this.oldPswdFormControl.invalid || this.newPswdFormControl.invalid || this.confirmPswdFormControl.invalid) {} else {
@@ -146,7 +146,7 @@ export class ChangePasswordPage implements OnInit {
                   this.alertService.presentAlert("Alert", result["message"]);
                 }
               }, (err) => {
-                this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+                this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
               });
 
           }
