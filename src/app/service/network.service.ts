@@ -95,7 +95,7 @@ export class NetworkService {
 
     this.eventCtrl.subscribe('network:online', (data) => {
       if (this.appResumed == false && this.eventOnline) {
-          this.ToastService.presentToastWithOptions("You are online");
+          this.ToastService.presentToastWithOptions("You are back online");
       }
     })
   }
