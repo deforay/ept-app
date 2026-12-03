@@ -146,7 +146,7 @@ export class LoginPage implements OnInit {
         if (this.serverHostFormControl.value.indexOf("https://") == 0 || this.serverHostFormControl.value.indexOf("Https://") == 0) {
           apiUrl = this.serverHostFormControl.value
         } else if (this.serverHostFormControl.value.indexOf("http://") == 0 || this.serverHostFormControl.value.indexOf("Http://") == 0) {
-          var replacedHttps = this.serverHostFormControl.value.replace('http', "https");
+          var replacedHttps = this.serverHostFormControl.value.replace(/^http:\/\//i, 'https://');
           apiUrl = replacedHttps;
         } else {
           apiUrl = "https://" + this.serverHostFormControl.value
@@ -298,7 +298,7 @@ export class LoginPage implements OnInit {
         if (this.serverHostFormControl.value.indexOf("https://") == 0 || this.serverHostFormControl.value.indexOf("Https://") == 0) {
           apiUrl = this.serverHostFormControl.value
         } else if (this.serverHostFormControl.value.indexOf("http://") == 0 || this.serverHostFormControl.value.indexOf("Http://") == 0) {
-          var replacedHttps = this.serverHostFormControl.value.replace('http', "https");
+          var replacedHttps = this.serverHostFormControl.value.replace(/^http:\/\//i, 'https://');
           apiUrl = replacedHttps;
         } else {
           apiUrl = "https://" + this.serverHostFormControl.value
