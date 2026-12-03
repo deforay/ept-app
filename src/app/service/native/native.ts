@@ -17,9 +17,10 @@ import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 /** Status bar and splash screen. Both reject in a browser, where neither exists. */
 @Injectable({ providedIn: 'root' })
 export class AppShell {
-  // Light text, for the dark toolbar.
+  // Dark icons on the light status bar, as 3.0.2 shows them on current Android (its
+  // styleLightContent() call had no visible effect there).
   styleStatusBar(): Promise<void> {
-    return StatusBar.setStyle({ style: Style.Dark }).catch(() => { });
+    return StatusBar.setStyle({ style: Style.Light }).catch(() => { });
   }
 
   hideSplash(): Promise<void> {
