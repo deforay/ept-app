@@ -32,7 +32,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     IonicStorageModule.forRoot(),
   ],
   providers: [
-    provideIonicAngular(),
+    // Alert messages from the app and from the ePT server contain <br> and <b>. Ionic shows that
+    // markup as plain text unless this is on. Ionic sanitizes the markup before rendering it.
+    provideIonicAngular({ innerHTMLTemplatesEnabled: true }),
     provideHttpClient(withXhr()),
     // @ionic/storage 3+ opens its backing store lazily; open it before any
     // component or service issues a get/set.
