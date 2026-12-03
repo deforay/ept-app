@@ -646,3 +646,7 @@ ion-button
 //  //change top and padding-top as per required
 
 // /* Materialize Global CSS Changes Ends*/
+/* alertText() turns <br> in alert messages into line breaks. Keep them visible. */
+ion-alert .alert-message {
+  white-space: pre-line;
+}

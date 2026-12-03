@@ -1,4 +1,22 @@
 import { App } from '@capacitor/app';
+
+/**
+ * Turns an alert message that may contain HTML into plain text. Messages from the app and from
+ * the ePT server use <br> for line breaks and <b> for emphasis. Ionic shows message text as plain
+ * text, so this turns <br> into a line break, drops every other tag, and decodes the common
+ * character entities. No markup from the server reaches the page.
+ */
+export function alertText(message: unknown): string {
+  return String(message ?? '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
 import {
   Injectable
 } from '@angular/core';
@@ -33,7 +51,7 @@ export class AlertService {
     const alert = await this.alertController.create({
       header: headerMessage,
       subHeader: subtitle,
-      message: contentMessage,
+      message: alertText(contentMessage),
       mode: "ios",
       buttons: [{
         text: rightSideButtonText,
@@ -85,7 +103,7 @@ export class AlertService {
     const alert = await this.alertController.create({
       header: headerMessage,
       subHeader: subtitle,
-      message: contentMessage,
+      message: alertText(contentMessage),
       mode: "ios",
       buttons: [{
         text: firstButtonText,
@@ -134,7 +152,7 @@ export class AlertService {
     const alert = await this.alertController.create({
       header: headerMessage,
       //  subHeader: 'Subtitle',
-      message: contentMessage,
+      message: alertText(contentMessage),
       mode: "ios",
       buttons: [{
         text: 'OK',

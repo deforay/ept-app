@@ -30,6 +30,7 @@ import {
   LoaderService,
   AlertService
 } from '../../app/service/providers';
+import { alertText } from '../service/alert/alert.service';
 import {
   CrudServiceService
 } from '../../app/service/crud/crud-service.service';
@@ -254,7 +255,7 @@ export class LoginPage implements OnInit {
   async resendAlert() {
     const alert = await this.alertController.create({
       header: "Alert",
-      message: this.resendEmailMessage,
+      message: alertText(this.resendEmailMessage),
       mode: "ios",
       buttons: [{
         text: 'Cancel',
