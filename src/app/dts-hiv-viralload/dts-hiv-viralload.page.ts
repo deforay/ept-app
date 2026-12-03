@@ -16,7 +16,7 @@ import {
   DomSanitizer,
   disableDebugTools,
 } from "@angular/platform-browser";
-import { Network } from "@awesome-cordova-plugins/network/ngx";
+import { Network } from "../service/native/native";
 import { LocalShipmentFormService } from "../../app/service/localShipmentForm/local-shipment-form.service";
 import { AlertController, LoadingController } from "@ionic/angular";
 

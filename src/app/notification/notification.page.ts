@@ -17,7 +17,7 @@ import {
 } from '@angular/router';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../service/native/native';
 import {
   stripcolor
 } from '../service/constant';

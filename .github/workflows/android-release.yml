@@ -38,11 +38,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      # Capacitor 9's Android plugins compile against a Java 21 toolchain.
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -52,12 +53,13 @@ jobs:
           packages: platform-tools
 
       - name: Install SDK platform and build tools
-        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0"
 
-      - name: Use Node 22
+      # The Capacitor 9 CLI needs Node 24.
+      - name: Use Node 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
 
       - name: Install dependencies
@@ -72,11 +74,11 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('package.json', 'config.xml') }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'android/**/*.gradle') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - name: Add Android platform
-        run: npx cordova platform add android
+      - name: Copy web assets into the Android project
+        run: npx cap sync android
 
       - name: Restore signing keystore
         env:
@@ -89,34 +91,45 @@ jobs:
             if [ -z "${!v}" ]; then echo "::error::Secret $v is not set."; exit 1; fi
           done
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
-          # build.json rather than CLI flags, so passwords never reach the
-          # process list or the build log.
+          # android/app/build.gradle reads release-signing.properties at the
+          # repository root. A file rather than -P flags, so passwords never
+          # reach the process list or the build log.
           python3 - <<'PY'
-          import json, os
-          cfg = {"android": {"release": {
-              "keystore": os.path.join(os.environ["RUNNER_TEMP"], "release.keystore"),
+          import os
+          def esc(v):
+              # java.util.Properties treats backslash as an escape character.
+              return v.replace("\\", "\\\\")
+          values = {
+              "storeFile": os.path.join(os.environ["RUNNER_TEMP"], "release.keystore"),
+              "storeType": "pkcs12",
               "storePassword": os.environ["KEYSTORE_PASSWORD"],
-              "alias": os.environ["KEY_ALIAS"],
-              "password": os.environ["KEY_PASSWORD"],
-              "keystoreType": "pkcs12",
-          }}}
-          with open("build.json", "w") as fh:
-              json.dump(cfg, fh)
+              "keyAlias": os.environ["KEY_ALIAS"],
+              "keyPassword": os.environ["KEY_PASSWORD"],
+          }
+          with open("release-signing.properties", "w", encoding="utf-8") as fh:
+              for k, v in values.items():
+                  fh.write(f"{k}={esc(v)}\n")
           PY
 
       - name: Build signed release
+        working-directory: android
         env:
           PACKAGE_TYPE: ${{ inputs.packageType }}
-        run: npx cordova build android --release -- --packageType="$PACKAGE_TYPE"
+        run: |
+          if [ "$PACKAGE_TYPE" = "apk" ]; then
+            ./gradlew assembleRelease --no-daemon
+          else
+            ./gradlew bundleRelease --no-daemon
+          fi
 
       - name: Remove signing material
         if: always()
-        run: rm -f build.json "$RUNNER_TEMP/release.keystore"
+        run: rm -f release-signing.properties "$RUNNER_TEMP/release.keystore"
 
       - name: Verify the signed artifact
         run: |
-          BT="$ANDROID_SDK_ROOT/build-tools/36.0.0"
-          ARTIFACT=$(find platforms/android/app/build/outputs \( -name '*.aab' -o -name '*-release*.apk' \) | head -1)
+          BT="$ANDROID_SDK_ROOT/build-tools/37.0.0"
+          ARTIFACT=$(find android/app/build/outputs \( -name '*.aab' -o -name '*-release*.apk' \) | head -1)
           if [ -z "$ARTIFACT" ]; then echo "::error::No release artifact produced."; exit 1; fi
           echo "Built $ARTIFACT"
           if [ "${ARTIFACT##*.}" = "apk" ]; then
@@ -126,6 +139,9 @@ jobs:
               exit 1
             fi
             "$BT/apksigner" verify --print-certs "$ARTIFACT"
+          else
+            # Shows which key signed the bundle: it must be the ept-upload key.
+            keytool -printcert -jarfile "$ARTIFACT" | grep -E 'Owner|SHA256'
           fi
 
       - name: Upload release artifact
@@ -133,7 +149,7 @@ jobs:
         with:
           name: ept-release-${{ github.sha }}
           path: |
-            platforms/android/app/build/outputs/**/*.aab
-            platforms/android/app/build/outputs/**/*-release*.apk
+            android/app/build/outputs/**/*.aab
+            android/app/build/outputs/**/*-release*.apk
           if-no-files-found: error
           retention-days: 30

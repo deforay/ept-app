@@ -9,7 +9,7 @@ import {
 import { CrudServiceService } from "../../app/service/crud/crud-service.service";
 import { MenuController, LoadingController } from "@ionic/angular";
 import { Events } from '../service/events/events.service';
-import { FingerprintAIO } from "@awesome-cordova-plugins/fingerprint-aio/ngx";
+import { FingerprintAIO } from "../service/native/native";
 
 @Component({
   standalone: false,

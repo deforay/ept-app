@@ -13,7 +13,7 @@ import {
 } from '@ionic/storage-angular';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../native/native';
 import {
   AlertService
 } from '../../../app/service/providers';

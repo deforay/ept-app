@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from './native/native';
 import { Events } from './events/events.service';
 import {
   Storage

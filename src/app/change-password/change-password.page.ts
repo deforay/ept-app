@@ -23,7 +23,7 @@ import {
 } from '../../validators/password.validator';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../service/native/native';
 import {
   Router
 } from '@angular/router';
