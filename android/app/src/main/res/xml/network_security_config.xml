@@ -3,4 +3,13 @@
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">localhost</domain>
     </domain-config>
+    <!-- Debug builds only (android:debuggable): also trust certificates the user installed, so a
+         test device can reach a local ePT whose certificate comes from a development CA such as
+         mkcert. Release builds ignore this block. -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
 </network-security-config>
