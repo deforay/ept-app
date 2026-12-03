@@ -40,12 +40,15 @@ export class Network {
   private disconnect$ = new Subject<void>();
 
   constructor(zone: NgZone) {
+    // Android reports a network that is still connecting as e.g. {connected: false,
+    // connectionType: 'cellular'}, so go by `connected`, not by the type.
+    const typeOf = (s: { connected: boolean; connectionType: string }) => (s.connected ? s.connectionType : 'none');
     this.ready = CapNetwork.getStatus()
-      .then(s => { this.type = s.connectionType; })
+      .then(s => { this.type = typeOf(s); })
       .catch(() => { });
     CapNetwork.addListener('networkStatusChange', s => zone.run(() => {
       const wasOffline = this.type === 'none';
-      this.type = s.connectionType;
+      this.type = typeOf(s);
       if (s.connected && wasOffline) {
         this.connect$.next();
       } else if (!s.connected && !wasOffline) {
