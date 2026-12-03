@@ -17,7 +17,7 @@
                 <mat-label>Server Host</mat-label>
                 <input matInput placeholder="https://ept.org.com" [formControl]="serverHostFormControl"
                   [errorStateMatcher]="matcher"
-                  oninput="this.value?this.value=this.value.replace(/(?![A-Z a-z ./@:])./gmi,''):''" autocomplete="off">
+                  oninput="this.value?this.value=this.value.replace(/(?![A-Z a-z 0-9 ./@:_-])./gmi,''):''" autocomplete="off">
                   <mat-icon matSuffix class="matIcons" aria-hidden="true">language</mat-icon>
 
                   @if (serverHostFormControl.hasError('required')) {
