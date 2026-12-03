@@ -5,11 +5,11 @@ const config: CapacitorConfig = {
   appName: 'ePT',
   webDir: 'www',
   server: {
-    // The Cordova builds (3.0.2 and earlier) served the app from http://localhost through
-    // cordova-plugin-ionic-webview. Ionic Storage keeps the login, PIN and unsynced shipment
-    // forms in that origin's IndexedDB, so the origin must not change: with Capacitor's
-    // default of https, an upgraded install would start empty.
-    androidScheme: 'http',
+    // The Cordova builds (3.0.2 and earlier) served the app from https://localhost (cordova-android's
+    // own asset loader; checked on an emulator). Ionic Storage keeps the login, PIN and unsynced
+    // shipment forms in that origin's IndexedDB, so the origin must stay exactly the same: with
+    // http, an upgraded install opens on the login screen with every unsynced form gone.
+    androidScheme: 'https',
     hostname: 'localhost',
   },
   plugins: {
