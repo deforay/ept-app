@@ -162,6 +162,7 @@ oldContactEmail:any="";
         handler: () => {
           this.participantData["contactPersonEmail"] =
           this.participantData["oldContactEmail"];
+          this.contactPersonEmail = this.participantData["contactPersonEmail"];
         }
       }],
       backdropDismiss: false
@@ -190,6 +191,7 @@ oldContactEmail:any="";
         handler: () => {
           this.participantData["labDirectorEmail"] =
           this.participantData["oldDirectorEmail"];
+          this.labDirectorEmail = this.participantData["labDirectorEmail"];
         }
       }],
       backdropDismiss: false
@@ -526,37 +528,27 @@ oldContactEmail:any="";
           if (!this.shipmentData["testReceiptDate"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("testReceiptDate")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("testReceiptDate")
             );
           } else if (!this.shipmentData["sampleRehydrationDate"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("sampleRehydrationDate")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("sampleRehydrationDate")
             );
           } else if (!this.shipmentData["extractionLotNumber"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("extractionLotNumber")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("extractionLotNumber")
             );
           } else if (!this.shipmentData["detectionLotNumber"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("detectionLotNumber")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("detectionLotNumber")
             );
           } else if (!this.shipmentData["detectionExpirationDate"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("detectionExpirationDate")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("detectionExpirationDate")
             );
           } else if (
             !this.shipmentData["responseDate"] &&
@@ -564,7 +556,7 @@ oldContactEmail:any="";
           ) {
             this.alertService.presentAlert(
               "Alert",
-              document.getElementById("responseDate").getAttribute("data-alert")
+              this.alertService.fieldAlert("responseDate")
             );
           } else if (
             !this.shipmentData["modeOfReceipt"] &&
@@ -572,9 +564,7 @@ oldContactEmail:any="";
           ) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("modeOfReceipt")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("modeOfReceipt")
             );
           } else if (
             !this.qcDate &&
@@ -583,7 +573,7 @@ oldContactEmail:any="";
           ) {
             this.alertService.presentAlert(
               "Alert",
-              document.getElementById("qcDate").getAttribute("data-alert")
+              this.alertService.fieldAlert("qcDate")
             );
           } else if (
             !this.qcDoneBy &&
@@ -592,7 +582,7 @@ oldContactEmail:any="";
           ) {
             this.alertService.presentAlert(
               "Alert",
-              document.getElementById("qcDoneBy").getAttribute("data-alert")
+              this.alertService.fieldAlert("qcDoneBy")
             );
           } else {
           }
@@ -613,17 +603,17 @@ oldContactEmail:any="";
     //   this.setStep(2);
     // }
     this.participantData["labDirectorEmail"] = this.labDirectorEmail;
+    // The contact email field edits this.contactPersonEmail; copy it so a change is sent.
+    this.participantData["contactPersonEmail"] = this.contactPersonEmail;
     if (
       !this.participantData["contactPersonEmail"] ||
       !this.participantData["contactPersonName"] ||
       !this.participantData["contactPersonTelephone"] ||
       !this.participantData["labDirectorEmail"] ||
-      (this.changeLabDirectorEmail != this.labDirectorEmail &&
-        this.changeDirectorEmail) ||
-         (this.changeContactPersonEmail != this.contactPersonEmail &&
-        this.changeContactPersonEmail) ||
-      !this.participantData["labDirectorName"] ||
-      (!this.changeContactPersonEmail)||(!this.changeDirectorEmail)
+      // A Confirm field shows only after its email was changed; only then must it match.
+      (this.changeDirectorEmail && this.changeLabDirectorEmail != this.labDirectorEmail) ||
+      (this.changeContactEmail && this.changeContactPersonEmail != this.contactPersonEmail) ||
+      !this.participantData["labDirectorName"]
       // !this.participantData["laboratoryId"] ||
       // !this.participantData["laboratoryName"]
     ) {
@@ -636,54 +626,42 @@ oldContactEmail:any="";
           if (!this.participantData["contactPersonEmail"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("eidContactPersonEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("eidContactPersonEmail")
             );
           } else if (!this.participantData["contactPersonName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("contactPersonName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("contactPersonName")
             );
           } else if (!this.participantData["contactPersonTelephone"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("contactPersonTelephone")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("contactPersonTelephone")
             );
           }else if (!this.participantData["labDirectorEmail"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("eidLabDirectorEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("eidLabDirectorEmail")
             );
           } else if (!this.participantData["contactPersonEmail"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("contactPersonEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("contactPersonEmail")
             );
           }
-          else if (!this.changeLabDirectorEmail) {
+          else if (this.changeDirectorEmail && !this.changeLabDirectorEmail) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("changeLabDirectorEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("changeLabDirectorEmail")
             );
-          } else if (!this.changeContactPersonEmail) {
+          } else if (this.changeDirectorEmail && this.changeLabDirectorEmail != this.labDirectorEmail) {
+            this.alertService.presentAlert("Alert", "Email does not match");
+          } else if (this.changeContactEmail && !this.changeContactPersonEmail) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("changeContactPersonEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("changeContactPersonEmail")
             );
-          }else if (this.changeContactPersonEmail != this.labDirectorEmail) {
+          }else if (this.changeContactEmail && this.changeContactPersonEmail != this.contactPersonEmail) {
             this.alertService.presentAlert(
               "Alert",
               "Email does not match"
@@ -691,21 +669,17 @@ oldContactEmail:any="";
           }   else if (!this.participantData["labDirectorName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("labDirectorName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("labDirectorName")
             );
           } else if (!this.participantData["laboratoryId"]) {
             this.alertService.presentAlert(
               "Alert",
-              document.getElementById("laboratoryId").getAttribute("data-alert")
+              this.alertService.fieldAlert("laboratoryId")
             );
           } else if (!this.participantData["laboratoryName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("laboratoryName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("laboratoryName")
             );
           } else {
           }

@@ -468,7 +468,7 @@ oldContactEmail:any="";
             text: "OK",
             handler: () => {
               this.partDetailsArray["labDirectorEmail"] =
-                this.partDetailsArray["oldEmail"];
+                this.partDetailsArray["oldDirectorEmail"];
               this.changeDirectorEmail = true;
             },
           },
@@ -476,7 +476,8 @@ oldContactEmail:any="";
             text: "Cancel",
             handler: () => {
               this.partDetailsArray["labDirectorEmail"] =
-                this.partDetailsArray["oldEmail"];
+                this.partDetailsArray["oldDirectorEmail"];
+          this.labDirectorEmail = this.partDetailsArray["labDirectorEmail"];
             },
           },
         ],
@@ -507,6 +508,7 @@ oldContactEmail:any="";
         handler: () => {
           this.partDetailsArray["contactPersonEmail"] =
           this.partDetailsArray["oldContactEmail"];
+          this.contactPersonEmail = this.partDetailsArray["contactPersonEmail"];
         }
       }],
       backdropDismiss: false
@@ -891,12 +893,10 @@ oldContactEmail:any="";
       !this.partDetailsArray["contactPersonName"] ||
       !this.partDetailsArray["contactPersonTelephone"] ||
       !this.partDetailsArray["labDirectorEmail"] ||
-      (this.changeLabDirectorEmail != this.labDirectorEmail &&
-        this.changeDirectorEmail) ||
-         (this.changeContactPersonEmail != this.contactPersonEmail &&
-        this.changeContactPersonEmail) ||
-      !this.partDetailsArray["labDirectorName"] ||
-      (!this.changeContactPersonEmail)||(!this.changeDirectorEmail)
+      // A Confirm field shows only after its email was changed; only then must it match.
+      (this.changeDirectorEmail && this.changeLabDirectorEmail != this.labDirectorEmail) ||
+      (this.changeContactEmail && this.changeContactPersonEmail != this.contactPersonEmail) ||
+      !this.partDetailsArray["labDirectorName"]
       // !this.partDetailsArray["laboratoryId"] ||
       // !this.partDetailsArray["laboratoryName"]
     ) {
@@ -910,63 +910,49 @@ oldContactEmail:any="";
           if (!this.partDetailsArray["labDirectorName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("labDirectorName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("labDirectorName")
             );
           } else if (!this.partDetailsArray["labDirectorEmail"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("eidLabDirectorEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("eidLabDirectorEmail")
             );
-          } else if (!this.changeLabDirectorEmail) {
+          } else if (this.changeDirectorEmail && !this.changeLabDirectorEmail) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("changeLabDirectorEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("changeLabDirectorEmail")
             );
-          } else if (this.changeLabDirectorEmail != this.labDirectorEmail) {
+          } else if (this.changeDirectorEmail && this.changeLabDirectorEmail != this.labDirectorEmail) {
             this.alertService.presentAlert(
               "Alert",
               "Email does not match"
             );} else if (!this.partDetailsArray["laboratoryId"]) {
             this.alertService.presentAlert(
               "Alert",
-              document.getElementById("laboratoryId").getAttribute("data-alert")
+              this.alertService.fieldAlert("laboratoryId")
             );
           } else if (!this.partDetailsArray["laboratoryName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("laboratoryName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("laboratoryName")
             );
           }  else if (!this.partDetailsArray["contactPersonName"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("contactPersonName")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("contactPersonName")
             );
           } 
           else if (!this.partDetailsArray["contactPersonEmail"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("eidContactPersonEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("eidContactPersonEmail")
             );
-          } else if (!this.changeContactPersonEmail) {
+          } else if (this.changeContactEmail && !this.changeContactPersonEmail) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("changeContactPersonEmail")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("changeContactPersonEmail")
             );
-          }else if (this.changeContactPersonEmail != this.contactPersonEmail) {
+          }else if (this.changeContactEmail && this.changeContactPersonEmail != this.contactPersonEmail) {
             this.alertService.presentAlert(
               "Alert",
               "Email does not match"
@@ -974,9 +960,7 @@ oldContactEmail:any="";
           else if (!this.partDetailsArray["contactPersonTelephone"]) {
             this.alertService.presentAlert(
               "Alert",
-              document
-                .getElementById("contactPersonTelephone")
-                .getAttribute("data-alert")
+              this.alertService.fieldAlert("contactPersonTelephone")
             );
           }    
           

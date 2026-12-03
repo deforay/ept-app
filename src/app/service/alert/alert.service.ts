@@ -120,6 +120,12 @@ export class AlertService {
   }
 
 
+  // The message kept in a form field's data-alert attribute. Falls back to a general message when
+  // the field is not on the page (for example a Confirm Email field that is only shown after a change).
+  fieldAlert(id: string): string {
+    return document.getElementById(id)?.getAttribute('data-alert') || 'Fill in all required fields.';
+  }
+
   async presentAlert(headerMessage: string, contentMessage: string, alertName ? : any) {
     const element = await this.alertController.getTop();
     if (element && element.dismiss) {
