@@ -124,7 +124,11 @@ export class ReportFiles {
 
   // Downloads url into folder/fileName and opens it in the device's PDF viewer.
   async downloadAndOpen(url: string, folder: string, fileName: string): Promise<void> {
-    const path = `${folder}/${String(fileName).replace(/^\/+/, '')}`;
+    // The name comes from the server: keep only its last segment and plain characters, so a
+    // name with ../ cannot write outside the reports folder.
+    const base = String(fileName).split(/[\\/]/).pop()?.replace(/[^\w.\- ]/g, '_') || '';
+    const safeName = base.replace(/^\.+/, '') || `report-${Date.now()}.pdf`;
+    const path = `${folder}/${safeName}`;
     await this.createDirectory(folder);
     const { uri } = await Filesystem.getUri({ path, directory: Directory.External });
     await FileTransfer.downloadFile({ url, path: uri });
