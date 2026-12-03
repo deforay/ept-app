@@ -108,7 +108,7 @@ export class ForgotPasswordPage implements OnInit {
             this.CrudServiceService.postData('/api/login/forget-password', forgotPwdJSON)
               .then((result) => {
               
-                  this.alertService.presentAlert('e-PT',"We have received your password reset request.<br>If the email id you entered is registered on the system, you will receive an email with password reset instructions.<br> Please reach out to the PT provider for support or queries.");
+                  this.alertService.presentAlert('ePT',"We have received your password reset request.<br>If the email id you entered is registered on the system, you will receive an email with password reset instructions.<br> Please reach out to the PT provider for support or queries.");
 
               }, (err) => {
 

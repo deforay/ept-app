@@ -16,7 +16,7 @@
     </style>
 
 
-    <!-- Android 12+ splash: the e-PT mark centred on white, as the Cordova builds showed it.
+    <!-- Android 12+ splash: the ePT mark centred on white, as the Cordova builds showed it.
          splashscreen_icon.png keeps the mark inside the circular mask's safe area. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#FFFFFF</item>

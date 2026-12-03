@@ -1041,7 +1041,7 @@ export class covid19Page implements OnInit {
     }
 
     if (this.isChangedTestTypeResultPanel && this.isChangedNoOfTests && this.updatedStatus) {
-      await this.alertService.presentAlertConfirm('e-PT', '', "Are you sure you want to change the number of tests? Your previously entered test result data will be overwritten.", 'No', 'Yes', 'isChangedTestTypeResultPanel');
+      await this.alertService.presentAlertConfirm('ePT', '', "Are you sure you want to change the number of tests? Your previously entered test result data will be overwritten.", 'No', 'Yes', 'isChangedTestTypeResultPanel');
     } else {
       this.isAcceptedTestResultData = true;
       this.confirmAcceptedTestResultData();
