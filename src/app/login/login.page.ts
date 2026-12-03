@@ -220,7 +220,13 @@ export class LoginPage implements OnInit {
 
                   }
                 }, (err) => {
-                  this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+                  // Status 0: no answer at all. The device is online (checked above), so the
+                  // address is wrong or the server has no working https, which the app requires.
+                  if (err && err.status === 0) {
+                    this.alertService.presentAlert('Alert', 'Could not connect securely to ' + apiUrl.trim() + '. Check the server address. ePT servers must use https.');
+                  } else {
+                    this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later');
+                  }
                 });
             }
           } else {
