@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Platform } from '@ionic/angular';
-import { Market } from '@awesome-cordova-plugins/market/ngx';
+import { Market } from '../../service/native/native';
 import { Subscription } from 'rxjs';
 
 import {

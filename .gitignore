@@ -17,11 +17,13 @@ GoogleService-Info.plist
 # Node
 node_modules/
 
-# Cordova / Ionic build output
+# Web build output (copied into android/ by `cap sync`)
 www/
+.tmp/
+
+# Left over from the Cordova builds (3.0.2 and earlier)
 plugins/
 platforms/
-.tmp/
 
 # Bower
 bower_components/
@@ -29,5 +31,3 @@ bower_components/
 # Angular CLI cache
 .angular/
 
-# Local Cordova plugins keep their JavaScript bridge in www/.
-!local-plugins/*/www/

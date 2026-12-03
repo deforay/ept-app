@@ -1,27 +1,23 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { Platform } from '@ionic/angular';
-import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx';
-import { StatusBar } from '@awesome-cordova-plugins/status-bar/ngx';
+import { AppShell } from './service/native/native';
 
 import { testProviders } from '../testing/test-providers';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  let statusBarSpy: jasmine.SpyObj<StatusBar>;
-  let splashScreenSpy: jasmine.SpyObj<SplashScreen>;
+  let shellSpy: jasmine.SpyObj<AppShell>;
 
   beforeEach(waitForAsync(() => {
-    statusBarSpy = jasmine.createSpyObj('StatusBar', ['styleDefault', 'styleLightContent']);
-    splashScreenSpy = jasmine.createSpyObj('SplashScreen', ['hide']);
+    shellSpy = jasmine.createSpyObj('AppShell', { styleStatusBar: Promise.resolve(), hideSplash: Promise.resolve() });
 
     TestBed.configureTestingModule({
       declarations: [AppComponent],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
         ...testProviders,
-        { provide: StatusBar, useValue: statusBarSpy },
-        { provide: SplashScreen, useValue: splashScreenSpy },
+        { provide: AppShell, useValue: shellSpy },
       ],
     }).compileComponents();
   }));
@@ -34,8 +30,8 @@ describe('AppComponent', () => {
   it('should style the status bar and hide the splash screen once the platform is ready', async () => {
     TestBed.createComponent(AppComponent);
     await TestBed.inject(Platform).ready();
-    expect(statusBarSpy.styleLightContent).toHaveBeenCalled();
-    expect(splashScreenSpy.hide).toHaveBeenCalled();
+    expect(shellSpy.styleStatusBar).toHaveBeenCalled();
+    expect(shellSpy.hideSplash).toHaveBeenCalled();
   });
 
   it('should list every menu page, ending with Logout', () => {

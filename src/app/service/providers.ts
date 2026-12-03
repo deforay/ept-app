@@ -7,12 +7,8 @@ import {
 import {
     AlertService
 } from '../service/alert/alert.service';
-import {
-    CommonService
-} from '../service/common/common.service';
 export {
     ToastService,
     LoaderService,
-    AlertService,
-    CommonService
+    AlertService
 }

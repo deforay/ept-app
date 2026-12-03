@@ -25,7 +25,7 @@ import {
 } from '@angular/material/core';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../service/native/native';
 import {
   Storage
 } from '@ionic/storage-angular';

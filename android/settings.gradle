@@ -1,0 +1,9 @@
+plugins {
+    // Some Capacitor plugins (e.g. @capacitor/file-transfer) compile against a Java 21 toolchain.
+    // This lets Gradle download one when the machine has none, instead of failing.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+include ':app'
+
+apply from: 'capacitor.settings.gradle'

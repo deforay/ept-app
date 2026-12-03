@@ -41,7 +41,7 @@ import {
 } from '@ionic/angular';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../service/native/native';
 import { Events } from '../service/events/events.service';
 import {
   AlertController

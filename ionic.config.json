@@ -1,7 +1,7 @@
 {
   "name": "ept-app",
   "integrations": {
-    "cordova": {}
+    "capacitor": {}
   },
   "type": "angular"
 }

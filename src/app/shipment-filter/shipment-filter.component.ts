@@ -17,7 +17,7 @@ import {
 } from '../../app/service/providers';
 import {
   Network
-} from '@awesome-cordova-plugins/network/ngx';
+} from '../service/native/native';
 import { Events } from '../service/events/events.service';
 import {
   Router

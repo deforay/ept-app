@@ -15,22 +15,11 @@ import {
   Storage
 } from '@ionic/storage-angular';
 import {
-  FileTransfer,
-  FileUploadOptions,
-  FileTransferObject
-} from '@awesome-cordova-plugins/file-transfer/ngx';
-import {
-  File
-} from '@awesome-cordova-plugins/file/ngx';
-import {
-  FileOpener
-} from '@awesome-cordova-plugins/file-opener/ngx';
-import {
   ROOT_DIRECTORY,SUMMARY_REPORTS_DIRECTORY
 } from '../../app/service/constant';
 import {
-  Network
-} from '@awesome-cordova-plugins/network/ngx';
+  Network, ReportFiles
+} from '../service/native/native';
 import { Events } from '../service/events/events.service';
 import {
   LoadingController
@@ -51,12 +40,11 @@ export class SummaryReportPage implements OnInit {
   skeltonArray: any = [];
   showNoData: boolean= false;
  search:any; 
-  constructor(public CrudServiceService: CrudServiceService,
+  constructor(
+    private reportFiles: ReportFiles,
+    public CrudServiceService: CrudServiceService,
     private storage: Storage,
     public LoaderService: LoaderService,
-    private fileOpener: FileOpener,
-    private ft: FileTransfer,
-    private file: File,
     private router: Router,
     public network: Network,
     public events: Events,
@@ -78,21 +66,15 @@ export class SummaryReportPage implements OnInit {
       message: 'Please wait',
     });
     await loading.present();
-    const fileTransfer: FileTransferObject = this.ft.create();
-    let downloadUrl = this.apiUrl + downloadLink;
-
-    let path = this.file.externalDataDirectory + ROOT_DIRECTORY + '/' + SUMMARY_REPORTS_DIRECTORY + '/';
-    fileTransfer.download(downloadUrl, path + String(fileName).replace(/^\/+/, '')).then((entry) => {
-      console.log('download complete: ' + entry.toURL());
-      let url = entry.toURL();
-      loading.dismiss();
-
-      this.fileOpener.open(url, 'application/pdf');
-    }, (error) => {
-      loading.dismiss();
-      this.alertService.presentAlert('Alert','Something went wrong.Please try again later.');
+    const downloadUrl = this.apiUrl + downloadLink;
+    try {
+      await this.reportFiles.downloadAndOpen(downloadUrl, ROOT_DIRECTORY + '/' + SUMMARY_REPORTS_DIRECTORY, fileName);
+    } catch (error) {
+      this.alertService.presentAlert('Alert', 'Something went wrong.Please try again later.');
       console.log(error);
-    });
+    } finally {
+      loading.dismiss();
+    }
   }
 
   getSummaryReports() {

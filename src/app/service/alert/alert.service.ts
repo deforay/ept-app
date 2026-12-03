@@ -1,3 +1,4 @@
+import { App } from '@capacitor/app';
 import {
   Injectable
 } from '@angular/core';
@@ -9,7 +10,7 @@ import {
 } from '@angular/router';
 import {
   Market
-} from '@awesome-cordova-plugins/market/ngx';
+} from '../native/native';
 import {
   Storage
 } from '@ionic/storage-angular';
@@ -51,7 +52,7 @@ export class AlertService {
             this.market.open('com.deforay.ept');
           }
           if (alertName == 'appExitAlert') {
-            navigator['app'].exitApp();
+            App.exitApp();
           }
           if (alertName == 'formExitAlert') {
             this.router.navigate(['/all-pt-schemes'], {

@@ -8,28 +8,21 @@ import {
   IonRouterOutlet,
 }from '@ionic/angular';
 import {
-  SplashScreen
-}from '@awesome-cordova-plugins/splash-screen/ngx';
-import {
-  StatusBar
-}from '@awesome-cordova-plugins/status-bar/ngx';
-import {
   AppVersion
-}from '@awesome-cordova-plugins/app-version/ngx';
+}from './service/native/native';
 import {
   Storage
 }from '@ionic/storage-angular';
 import {
   AlertService,
   ToastService,
-  CommonService, 
 }from '../app/service/providers';
 import {
   CrudServiceService
 } from '../app/service/crud/crud-service.service';
 import {
   Network
-}from '@awesome-cordova-plugins/network/ngx';
+}from './service/native/native';
 import { Events } from './service/events/events.service';
 import {
   NetworkService
@@ -37,9 +30,7 @@ import {
 import {
   Router
 }from '@angular/router';
-import {
-  File
-}from '@awesome-cordova-plugins/file/ngx';
+import { AppShell, ReportFiles } from './service/native/native';
 import {
   ROOT_DIRECTORY,
   INDIVIDUAL_REPORTS_DIRECTORY,
@@ -121,14 +112,12 @@ export class AppComponent {
   participantName: any;
   authToken:any;
   constructor(private platform: Platform,
-    private splashScreen: SplashScreen,
-    private statusBar: StatusBar,
     private appVersion: AppVersion,
     private storage: Storage,
     public alertService: AlertService,
     public NetworkService: NetworkService,
-    public commonService: CommonService,
-    private file: File,
+    private reportFiles: ReportFiles,
+    private shell: AppShell,
     public network: Network,
     public events: Events,
     public ToastService: ToastService,
@@ -142,10 +131,9 @@ export class AppComponent {
   }
 
   initializeApp() {
-    this.platform.ready().then(() => {
-        //  this.statusBar.styleDefault();
-        this.statusBar.styleLightContent();
-        this.splashScreen.hide();
+    this.platform.ready().then(async () => {
+        this.shell.styleStatusBar();
+        this.shell.hideSplash();
 
         this.appVersion.getVersionNumber().then((version) => {
             if (version) {
@@ -159,18 +147,14 @@ export class AppComponent {
         // Create the EPT REPORTS tree under app-specific external storage.
         // externalRootDirectory is unwritable from Android 10 onwards under
         // scoped storage, and targetSdk 30+ removes the legacy opt-out.
-        this.commonService.createDirectory(this.file.externalDataDirectory, ROOT_DIRECTORY)
-          .then(() => {
-            const newdir = this.file.externalDataDirectory + ROOT_DIRECTORY + '/';
-            return Promise.all([
-              this.commonService.createDirectory(newdir, INDIVIDUAL_REPORTS_DIRECTORY),
-              this.commonService.createDirectory(newdir, SUMMARY_REPORTS_DIRECTORY),
-              this.commonService.createDirectory(newdir, SHIPMENTS_REPORTS_DIRECTORY),
-            ]);
-          });
+        // mkdir is recursive, so the three report folders also create ROOT_DIRECTORY.
+        [INDIVIDUAL_REPORTS_DIRECTORY, SUMMARY_REPORTS_DIRECTORY, SHIPMENTS_REPORTS_DIRECTORY]
+          .forEach(dir => this.reportFiles.createDirectory(ROOT_DIRECTORY + '/' + dir));
 
         this.NetworkService.initializeNetworkEvents();
 
+        // Capacitor reads the connection asynchronously; wait for the first reading.
+        await this.network.ready;
         if (this.network.type == 'none') {
           console.log("None");
           let networkconnectivity = false;

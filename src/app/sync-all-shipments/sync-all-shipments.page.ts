@@ -27,7 +27,7 @@ import {
 import {
   LoadingController
 } from '@ionic/angular';
-import { Network } from '@awesome-cordova-plugins/network/ngx';
+import { Network } from '../service/native/native';
 
 @Component({
   standalone: false,
