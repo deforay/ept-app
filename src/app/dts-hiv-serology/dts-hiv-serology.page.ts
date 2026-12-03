@@ -1178,6 +1178,8 @@ export class DTSHIVSerologyPage implements OnInit {
               //shipment details
               status: this.dtsArray[0].dtsData.Section2.status,
               data: {
+                // The server saves this as response_status. Without it the response counts as not received.
+                responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                 shipmentDate: this.shipmentData["shipmentDate"],
                 resultDueDate: this.shipmentData["resultDueDate"],
                 testReceiptDate: this.shipmentData["testReceiptDate"]
@@ -1521,6 +1523,8 @@ export class DTSHIVSerologyPage implements OnInit {
               //shipment details
               status: this.dtsArray[0].dtsData.Section2.status,
               data: {
+                // The server saves this as response_status. Without it the response counts as not received.
+                responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                 shipmentDate: this.shipmentData["shipmentDate"],
                 resultDueDate: this.shipmentData["resultDueDate"],
                 testReceiptDate: this.shipmentData["testReceiptDate"]

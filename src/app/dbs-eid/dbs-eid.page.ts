@@ -986,6 +986,8 @@ oldContactEmail:any="";
               Section2: {
                 status: this.showShipmentData,
                 data: {
+                  // The server saves this as response_status. Without it the response counts as not received.
+                  responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                   shipmentDate: this.shipmentData["shipmentDate"],
                   resultDueDate: this.shipmentData["resultDueDate"],
                   testReceiptDate: this.shipmentData["testReceiptDate"]
@@ -1234,6 +1236,8 @@ oldContactEmail:any="";
               Section2: {
                 status: this.showShipmentData,
                 data: {
+                  // The server saves this as response_status. Without it the response counts as not received.
+                  responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                   shipmentDate: this.shipmentData["shipmentDate"],
                   resultDueDate: this.shipmentData["resultDueDate"],
                   testReceiptDate: this.shipmentData["testReceiptDate"]

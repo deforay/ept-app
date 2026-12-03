@@ -1063,6 +1063,8 @@ oldContactEmail:any="";
               //shipment details vlResultSectionLabel
               status: this.vlDataArray[0].vlData.Section2.status,
               data: {
+                // The server saves this as response_status. Without it the response counts as not received.
+                responseStatus: this.isPTPerformedRadio == 'yes' ? 'nottested' : 'responded',
                 shipmentDate: this.shipmentsDetailsArray.shipmentDate,
                 resultDueDate: this.shipmentsDetailsArray.resultDueDate,
                 testReceiptDate: this.testReceiptDate
@@ -1266,6 +1268,8 @@ oldContactEmail:any="";
               //shipment details vlResultSectionLabel
               status: this.vlDataArray[0].vlData.Section2.status,
               data: {
+                // The server saves this as response_status. Without it the response counts as not received.
+                responseStatus: this.isPTPerformedRadio == 'yes' ? 'nottested' : 'responded',
                 shipmentDate: this.shipmentsDetailsArray.shipmentDate,
                 resultDueDate: this.shipmentsDetailsArray.resultDueDate,
                 testReceiptDate: this.testReceiptDate

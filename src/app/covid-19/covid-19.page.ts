@@ -827,6 +827,8 @@ export class covid19Page implements OnInit {
               //shipment details
               "status": this.covid19Array[0].covid19Data.Section2.status,
               "data": {
+                // The server saves this as response_status. Without it the response counts as not received.
+                responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                 "shipmentDate": this.shipmentData['shipmentDate'],
                 "resultDueDate": this.shipmentData['resultDueDate'],
                 "testReceiptDate": this.shipmentData['testReceiptDate'] ? this.dateFormat(new Date(this.shipmentData['testReceiptDate'])) : this.shipmentData['testReceiptDate'],
@@ -1102,6 +1104,8 @@ export class covid19Page implements OnInit {
                 //shipment details
                 "status": this.covid19Array[0].covid19Data.Section2.status,
                 "data": {
+                  // The server saves this as response_status. Without it the response counts as not received.
+                  responseStatus: this.isPtPanelNotTestedRadio == 'yes' ? 'nottested' : 'responded',
                   "shipmentDate": this.shipmentData['shipmentDate'],
                   "resultDueDate": this.shipmentData['resultDueDate'],
                   "testReceiptDate": this.shipmentData['testReceiptDate'] ? this.dateFormat(new Date(this.shipmentData['testReceiptDate'])) : this.shipmentData['testReceiptDate'],
