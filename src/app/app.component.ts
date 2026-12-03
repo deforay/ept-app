@@ -171,7 +171,7 @@ export class AppComponent {
 
             if (this.router.url === '/login' || this.router.url === '/change-password' || this.router.url === '/all-pt-schemes' || this.router.url === '/individual-report' || this.router.url === '/summary-report' || this.router.url === '/profile') {
 
-              this.alertService.presentAlertConfirm('e-PT', '', "Are you sure want to exit?", 'No', 'Yes', 'appExitAlert');
+              this.alertService.presentAlertConfirm('ePT', '', "Are you sure want to exit?", 'No', 'Yes', 'appExitAlert');
 
             } else if (this.router.url === '/dts-hiv-serology' || this.router.url === '/dts-hiv-viralload' || this.router.url === '/dbs-eid' || this.router.url === '/rapid-hiv-recency-testing') {
 
@@ -185,7 +185,7 @@ export class AppComponent {
 
                     );
                   } else {
-                    this.alertService.presentAlertConfirm('e-PT', '', "Are you sure want to exit?", 'No', 'Yes', 'formExitAlert');
+                    this.alertService.presentAlertConfirm('ePT', '', "Are you sure want to exit?", 'No', 'Yes', 'formExitAlert');
                     // this.router.navigate(['/all-pt-schemes'], {
                     //     replaceUrl: true
                     //   }

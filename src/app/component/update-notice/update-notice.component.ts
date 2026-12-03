@@ -15,7 +15,7 @@ import {
 type PlayUpdateState = 'available' | 'downloading' | 'ready' | null;
 
 /**
- * Tells the user a newer e-PT is out. On a Play install it downloads the update in the
+ * Tells the user a newer ePT is out. On a Play install it downloads the update in the
  * background and offers a restart into it; otherwise it links to the Play listing.
  */
 @Component({
@@ -46,7 +46,7 @@ export class UpdateNoticeComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.check();
-    // Devices keep e-PT open for days; look again whenever it comes back to the foreground.
+    // Devices keep ePT open for days; look again whenever it comes back to the foreground.
     this.resume = this.platform.resume.subscribe(() => this.zone.run(() => this.check()));
   }
 

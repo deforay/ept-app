@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.deforay.ept',
-  appName: 'e-PT',
+  appName: 'ePT',
   webDir: 'www',
   server: {
     // The Cordova builds (3.0.2 and earlier) served the app from http://localhost through
