@@ -86,7 +86,48 @@ describe('SyncAllShipmentsPage', () => {
       answers = [(b: any) => groupAnswer(b.data.map((f: any) => f.mapId)), new Error('offline')];
       await component.syncShipments();
       expect(component.localStorageUnSyncedArray).toEqual([{ mapId: '6' }]);
+      expect((await storage.get('localShipmentForm'))[0].shipmentArray).toEqual([{ mapId: '6' }]);
       expect(alerts[0][1]).toBe('5 results synced. 1 result not synced. Try again later.');
+    });
+
+    it('saves accepted results before the next batch is sent', async () => {
+      setUnsent(['1', '2', '3', '4', '5', '6']);
+      let storedDuringBatch2: any;
+      answers = [
+        (b: any) => groupAnswer(b.data.map((f: any) => f.mapId)),
+        async () => { storedDuringBatch2 = (await storage.get('localShipmentForm'))[0].shipmentArray; return groupAnswer(['6']); },
+      ];
+      await component.syncShipments();
+      expect(storedDuringBatch2).toEqual([{ mapId: '6' }]);
+    });
+
+    it('counts only results that were in the batch', async () => {
+      setUnsent(['1', '2', '3']);
+      answers = [{ status: 'success', data: [
+        { status: 'success', data: { mapId: '1' } },
+        { status: 'success', data: { mapId: '99' } },
+        { status: 'success', data: {} },
+      ] }];
+      await component.syncShipments();
+      expect(component.localStorageUnSyncedArray).toEqual([{ mapId: '2' }, { mapId: '3' }]);
+      expect(alerts[0][1]).toBe('1 result synced. 2 results not synced. Try again later.');
+    });
+
+    it('shows the reason the server gives for rejected results', async () => {
+      setUnsent(['1']);
+      answers = [{ status: 'failure', message: 'Shipment closed', data: [{ status: 'fail', data: { mapId: '1' } }] }];
+      await component.syncShipments();
+      expect(alerts[0]).toEqual(['Alert', 'Shipment closed']);
+    });
+
+    it('does nothing when no result is unsent or a sync is running', async () => {
+      setUnsent([]);
+      await component.syncShipments();
+      setUnsent(['1']);
+      component.isSyncing = true;
+      await component.syncShipments();
+      expect(posts.length).toBe(0);
+      expect(alerts.length).toBe(0);
     });
 
     it('stops and logs out on auth-fail', async () => {

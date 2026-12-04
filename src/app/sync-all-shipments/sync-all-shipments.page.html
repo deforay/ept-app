@@ -169,7 +169,7 @@
 @if (localStorageUnSyncedArray.length!=0 && networkType!='none') {
   <ion-footer>
     <ion-toolbar>
-      <ion-button expand="full" class="text-center native-btn syncAll" (click)="syncShipments()">
+      <ion-button expand="full" class="text-center native-btn syncAll" [disabled]="isSyncing" (click)="syncShipments()">
         <ion-icon name="sync"></ion-icon>
         <p>
           <span matBadge={{localStorageUnSyncedArray.length}} matBadgeOverlap="false"> Sync All</span>
