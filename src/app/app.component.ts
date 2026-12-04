@@ -31,6 +31,7 @@ import {
   Router
 }from '@angular/router';
 import { AppShell, ReportFiles } from './service/native/native';
+import { ReminderService } from './service/reminders/reminder.service';
 import {
   ROOT_DIRECTORY,
   INDIVIDUAL_REPORTS_DIRECTORY,
@@ -124,6 +125,7 @@ export class AppComponent {
     private router: Router,
     public toastController: ToastController,
     public CrudServiceService: CrudServiceService,
+    private reminders: ReminderService,
   ) {
     // Standalone Ionic components do not auto-load icons; register the ones the templates use.
     addIcons({ 'arrow-back': arrowBack, 'checkmark-circle': checkmarkCircle, close, sync });
@@ -134,6 +136,7 @@ export class AppComponent {
     this.platform.ready().then(async () => {
         this.shell.styleStatusBar();
         this.shell.hideSplash();
+        this.reminders.start();
 
         this.appVersion.getVersionNumber().then((version) => {
             if (version) {

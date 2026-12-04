@@ -99,8 +99,12 @@ private router: Router, public modalController: ModalController,
     this.events.subscribe("network:online", () => {
       this.networkType = this.network.type;
     });
-    this.storage.get('shipmentArray').then((shipmentArray) => {
-   
+    // Read the login first: when a reminder opens this page directly, the constructor's
+    // read of it may not have finished.
+    Promise.all([this.storage.get('participantLogin'), this.storage.get('shipmentArray')]).then(([partiLoginResult, shipmentArray]) => {
+      if (partiLoginResult?.id) {
+        this.loginID = partiLoginResult.id;
+      }
       if (shipmentArray.length != 0) {
         this.shipmentArray = shipmentArray;
       }
