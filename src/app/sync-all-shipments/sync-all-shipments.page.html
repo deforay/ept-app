@@ -172,7 +172,11 @@
       <ion-button expand="full" class="text-center native-btn syncAll" [disabled]="isSyncing" (click)="syncShipments()">
         <ion-icon name="sync"></ion-icon>
         <p>
-          <span matBadge={{localStorageUnSyncedArray.length}} matBadgeOverlap="false"> Sync All</span>
+          @if (isSyncing) {
+            <span> Syncing…</span>
+          } @else {
+            <span matBadge={{localStorageUnSyncedArray.length}} matBadgeOverlap="false"> Sync All</span>
+          }
         </p>
       </ion-button>
     </ion-toolbar>

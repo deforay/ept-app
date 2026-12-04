@@ -61,6 +61,7 @@ search:any;
   ) {}
 
   ionViewDidEnter() {
+    this.isActive = true;
     this.reminders.askPermission();
   }
 
@@ -264,8 +265,23 @@ search:any;
     });
   }
 
-  /** Reloads the list when automatic sync sends results, so they no longer show as unsynced. */
-  private onSynced = () => { this.onloadShipment(); };
+  /** True while this page is on screen. Ionic keeps it alive under the pages opened from it. */
+  private isActive = false;
+
+  /**
+   * Reloads the list when a sync sends results, so they no longer show as unsynced. Only
+   * while on screen: a hidden page would show its load errors over another page, and
+   * ionViewWillEnter reloads it anyway when the lab comes back.
+   */
+  private onSynced = () => {
+    if (this.isActive) {
+      this.onloadShipment();
+    }
+  };
+
+  ionViewWillLeave() {
+    this.isActive = false;
+  }
 
   ngOnInit() {
     this.events.subscribe(RESULTS_SYNCED, this.onSynced);

@@ -4,7 +4,8 @@ import { Storage } from '@ionic/storage-angular';
 import { testProviders } from '../../../testing/test-providers';
 import { CrudServiceService } from '../crud/crud-service.service';
 import { Events } from '../events/events.service';
-import { ResultSyncService, RESULTS_SYNCED } from './result-sync.service';
+import { BATCH_TIMEOUT_MS, ResultSyncService, RESULTS_SYNCED } from './result-sync.service';
+import { LocalFormsStore } from '../localShipmentForm/local-forms.store';
 import { isForm, isLocked } from './auto-sync.service';
 
 describe('ResultSyncService', () => {
@@ -97,6 +98,49 @@ describe('ResultSyncService', () => {
     const outcome = await service.syncAll(true);
     expect(outcome!.sent).toBe(1);
     expect(await stored()).toEqual([{ mapId: '2' }, { mapId: '3' }]);
+  });
+
+  it('counts a result once when the answer lists it twice', async () => {
+    await setUnsent(['1', '2', '3']);
+    answers = [{ status: 'success', data: [
+      { status: 'success', data: { mapId: '1' } },
+      { status: 'success', data: { mapId: '1' } },
+      { status: 'success', data: { mapId: '2' } },
+      { status: 'success', data: { mapId: '3' } },
+    ] }];
+    expect((await service.syncAll(true))!.sent).toBe(3);
+  });
+
+  it('gives up on a batch that never answers, and keeps its results', async () => {
+    jasmine.clock().install();
+    try {
+      await setUnsent(['1']);
+      answers = [() => new Promise(() => undefined)];
+      const run = service.syncAll(false);
+      await new Promise(r => queueMicrotask(() => r(null)));
+      for (let i = 0; i < 20 && posts.length === 0; i++) {
+        await Promise.resolve();
+      }
+      jasmine.clock().tick(BATCH_TIMEOUT_MS + 1);
+      const outcome = await run;
+      expect(outcome!.stopped).toEqual({ status: 'error' });
+      expect(service.isSyncing).toBeFalse();
+      expect((await stored()).length).toBe(1);
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
+  it('keeps a result saved while a batch is removed', async () => {
+    await setUnsent(['1']);
+    const store = TestBed.inject(LocalFormsStore);
+    answers = [(b: any) => {
+      // A save that starts while the sync is about to write.
+      store.update(forms => { forms[0].shipmentArray.push({ mapId: '7' }); return forms; });
+      return acceptAll(b);
+    }];
+    await service.syncAll(false);
+    expect(await stored()).toEqual([{ mapId: '7' }]);
   });
 
   it('stops at auth-fail', async () => {
