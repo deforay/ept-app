@@ -19,12 +19,20 @@ export const REMINDER_HOUR = 9;
 export const DUE_REMINDER_DAYS = [3, 0];
 /** Android limits the alarms one app can set, so the plan keeps the earliest ones only. */
 export const MAX_REMINDERS = 50;
+/** How long a reminder tapped before the PIN waits for the PIN, in milliseconds. */
+export const PENDING_ROUTE_TTL = 10 * 60 * 1000;
 
 export const SYNC_ROUTE = '/sync-all-shipments';
 export const SHIPMENTS_ROUTE = '/all-pt-schemes';
 
-/** Storage key: when the results-not-sent reminder shows, as an ISO time. */
-const UNSENT_REMINDER_AT = 'unsentReminderAt';
+/** Pages where a tap must not navigate: the app is locked, or a result form may be half filled. */
+const LOCKED_ROUTES = ['/', '/enter-app-password', '/login', '/app-password', '/forgot-password'];
+const FORM_ROUTES = ['/dts-hiv-serology', '/dts-hiv-viralload', '/dbs-eid', '/rapid-hiv-recency-testing', '/covid-19'];
+
+/** Storage key: the unsent results the results-not-sent reminder is for, and when it shows. */
+const UNSENT_REMINDER = 'unsentReminder';
+/** Storage key: mapIds sent from this phone that the stored shipment list does not show yet. */
+const SENT_MAP_IDS = 'sentMapIds';
 /** Storage key: the page to open after the PIN, when a reminder was tapped before it. */
 const PENDING_ROUTE = 'reminderRoute';
 const UNSENT_ID = 1;
@@ -41,11 +49,20 @@ export interface PlannedReminder {
 /** A shipment as /api/shipments/get returns it. Only the fields the plan reads. */
 export interface ShipmentRow {
   mapId: string | number;
+  participantId: string | number;
   shipmentCode: string;
   status: string;
   responseSwitch: string;
   resultDueDate: string;
   updatedOn: string;
+}
+
+/** What the results-not-sent reminder is for. */
+export interface UnsentState {
+  loginId: string;
+  mapIds: string[];
+  /** ISO time at which the reminder shows. */
+  at: string;
 }
 
 /**
@@ -77,27 +94,27 @@ function joinNames(names: string[]): string {
 
 /**
  * Plans the results-due reminders. A shipment counts when it is open for responses, the lab
- * has not responded, and no unsent result for it is saved on the phone. Shipments that share
- * a due date share one reminder.
+ * has not responded, and no result for it is saved on the phone or sent from it. Shipments
+ * that share a due date share one reminder.
  */
-export function planDueReminders(shipments: ShipmentRow[], unsentMapIds: Set<string>, now: Date): PlannedReminder[] {
-  const byDay = new Map<number, { day: Date; codes: Set<string>; labs: number }>();
+export function planDueReminders(shipments: ShipmentRow[], skipMapIds: Set<string>, now: Date): PlannedReminder[] {
+  const byDay = new Map<number, { day: Date; codes: Set<string>; labs: Set<string> }>();
   for (const s of shipments ?? []) {
     const day = dueDay(s.resultDueDate);
     if (!day || s.status === 'finalized' || s.responseSwitch !== 'on' || (s.updatedOn ?? '') !== ''
-      || unsentMapIds.has(String(s.mapId))) {
+      || skipMapIds.has(String(s.mapId))) {
       continue;
     }
-    const group = byDay.get(day.getTime()) ?? { day, codes: new Set<string>(), labs: 0 };
+    const group = byDay.get(day.getTime()) ?? { day, codes: new Set<string>(), labs: new Set<string>() };
     group.codes.add(s.shipmentCode);
-    group.labs++;
+    group.labs.add(String(s.participantId));
     byDay.set(day.getTime(), group);
   }
 
   const plan: Omit<PlannedReminder, 'id'>[] = [];
   for (const { day, codes, labs } of byDay.values()) {
     const shipmentsText = joinNames([...codes].sort());
-    const labsText = labs > codes.size ? ` (${labs} labs)` : '';
+    const labsText = labs.size > 1 ? ` (${labs.size} labs)` : '';
     for (const daysBefore of DUE_REMINDER_DAYS) {
       const at = reminderTime(day, -daysBefore);
       if (at <= now) {
@@ -115,6 +132,24 @@ export function planDueReminders(shipments: ShipmentRow[], unsentMapIds: Set<str
     .sort((a, b) => a.at.getTime() - b.at.getTime())
     .slice(0, MAX_REMINDERS - 1)
     .map((r, i) => ({ ...r, id: FIRST_DUE_ID + i }));
+}
+
+/**
+ * Works out what the results-not-sent reminder is for. It shows at 9:00 on the day after
+ * a result is saved. A newly saved result moves it to the next day. Returns null when no
+ * result is unsent.
+ */
+export function nextUnsentState(stored: UnsentState | null, loginId: string, unsentMapIds: string[], now: Date): UnsentState | null {
+  if (unsentMapIds.length === 0) {
+    return null;
+  }
+  const known = stored?.loginId === loginId ? new Set(stored.mapIds) : new Set<string>();
+  const hasNew = unsentMapIds.some(id => !known.has(id));
+  return {
+    loginId,
+    mapIds: [...unsentMapIds].sort(),
+    at: hasNew || !stored ? reminderTime(now, 1).toISOString() : stored.at,
+  };
 }
 
 /** Plans the results-not-sent reminder. Returns null when it has already shown. */
@@ -136,6 +171,8 @@ export function planUnsentReminder(unsentCount: number, at: Date, now: Date): Pl
 @Injectable({ providedIn: 'root' })
 export class ReminderService {
   private started = false;
+  /** Serialises markSent, so two sends do not overwrite each other's mapIds. */
+  private sentQueue: Promise<void> = Promise.resolve();
 
   constructor(
     private storage: Storage,
@@ -155,19 +192,35 @@ export class ReminderService {
     App.addListener('pause', () => { this.refresh(); });
   }
 
-  /** Asks for permission to show notifications, once. Android 12 and earlier grant it without asking. */
+  /**
+   * Asks for permission to show notifications. Android asks only once: after a denial it
+   * reports 'prompt-with-rationale' or 'denied', and the app does not ask again. Android 12
+   * and earlier grant it without asking.
+   */
   async askPermission(): Promise<void> {
     if (!Capacitor.isNativePlatform()) {
       return;
     }
     try {
-      const { display } = await LocalNotifications.checkPermissions();
-      if (display === 'prompt' || display === 'prompt-with-rationale') {
+      if ((await LocalNotifications.checkPermissions()).display === 'prompt') {
         await LocalNotifications.requestPermissions();
       }
     } catch {
       // A phone that cannot show notifications runs the app as before.
     }
+  }
+
+  /** Records results the server accepted, so no due reminder shows for them before the list refreshes. */
+  markSent(mapIds: (string | number)[]): Promise<void> {
+    const ids = mapIds.filter(id => id !== undefined && id !== null && id !== '').map(String);
+    if (ids.length === 0) {
+      return this.sentQueue;
+    }
+    this.sentQueue = this.sentQueue.then(async () => {
+      const sent: string[] = (await this.storage.get(SENT_MAP_IDS)) ?? [];
+      await this.storage.set(SENT_MAP_IDS, [...new Set([...sent, ...ids])]);
+    }).catch(e => console.error('Sent results not recorded', e));
+    return this.sentQueue;
   }
 
   /** Cancels every planned reminder, then plans them again from what the phone has stored. */
@@ -192,50 +245,66 @@ export class ReminderService {
     if (!Capacitor.isNativePlatform()) {
       return;
     }
-    await this.storage.remove(UNSENT_REMINDER_AT);
-    await this.cancelAll().catch(() => { });
+    try {
+      await this.cancelAll();
+    } catch (e) {
+      console.error('Reminders not cancelled', e);
+    }
+    try {
+      await this.storage.remove(UNSENT_REMINDER);
+      await this.storage.remove(PENDING_ROUTE);
+    } catch (e) {
+      console.error('Reminder state not cleared', e);
+    }
   }
 
-  /** The page that a reminder tapped before the PIN asked for, once. */
+  /** The page that a reminder tapped in the last few minutes, before the PIN, asked for. Once. */
   async takePendingRoute(): Promise<string | null> {
-    const route = await this.storage.get(PENDING_ROUTE);
-    if (route) {
-      await this.storage.remove(PENDING_ROUTE);
+    const pending = await this.storage.get(PENDING_ROUTE);
+    if (!pending) {
+      return null;
     }
-    return route === SYNC_ROUTE || route === SHIPMENTS_ROUTE ? route : null;
+    await this.storage.remove(PENDING_ROUTE);
+    const fresh = typeof pending.at === 'number' && Date.now() - pending.at < PENDING_ROUTE_TTL;
+    return fresh && (pending.route === SYNC_ROUTE || pending.route === SHIPMENTS_ROUTE) ? pending.route : null;
   }
 
   private async plan(now: Date): Promise<PlannedReminder[]> {
-    const [login, pin, shipments, localForms] = await Promise.all([
+    const [login, pin, shipments, localForms, storedUnsent, storedSent] = await Promise.all([
       this.storage.get('participantLogin'),
       this.storage.get('appPin'),
       this.storage.get('shipmentArray'),
       this.storage.get('localShipmentForm'),
+      this.storage.get(UNSENT_REMINDER),
+      this.storage.get(SENT_MAP_IDS),
     ]);
     // No reminders until a login and a PIN are set: the login page removes the PIN.
     if (!login?.id || !pin) {
       return [];
     }
+    const rows: ShipmentRow[] = Array.isArray(shipments) ? shipments : [];
     const unsent: { mapId: string | number }[] =
       (localForms ?? []).find((f: { loginID: unknown }) => f.loginID == login.id)?.shipmentArray ?? [];
-    const unsentMapIds = new Set(unsent.map(f => String(f.mapId)));
+    const unsentMapIds = unsent.map(f => String(f.mapId));
 
-    let unsentAt: Date | null = null;
-    if (unsent.length === 0) {
-      await this.storage.remove(UNSENT_REMINDER_AT);
+    const unsentState = nextUnsentState(storedUnsent ?? null, String(login.id), unsentMapIds, now);
+    if (unsentState) {
+      await this.storage.set(UNSENT_REMINDER, unsentState);
     } else {
-      const stored = await this.storage.get(UNSENT_REMINDER_AT);
-      unsentAt = stored ? new Date(stored) : reminderTime(now, 1);
-      if (!stored) {
-        await this.storage.set(UNSENT_REMINDER_AT, unsentAt.toISOString());
-      }
+      await this.storage.remove(UNSENT_REMINDER);
     }
 
-    const unsentReminder = unsentAt ? planUnsentReminder(unsent.length, unsentAt, now) : null;
-    return [
-      ...(unsentReminder ? [unsentReminder] : []),
-      ...planDueReminders(Array.isArray(shipments) ? shipments : [], unsentMapIds, now),
-    ];
+    // A sent mapId stops counting once the stored list shows the response, or drops the shipment.
+    const waiting = new Set(rows.filter(s => (s.updatedOn ?? '') === '').map(s => String(s.mapId)));
+    const sent = ((storedSent ?? []) as string[]).filter(id => waiting.has(id));
+    await this.storage.set(SENT_MAP_IDS, sent);
+
+    const unsentReminder = unsentState ? planUnsentReminder(unsentMapIds.length, new Date(unsentState.at), now) : null;
+    // A view-only login cannot submit results, so it gets no due reminders.
+    const due = login.viewOnlyAccess === true || login.viewOnlyAccess === 'yes'
+      ? []
+      : planDueReminders(rows, new Set([...unsentMapIds, ...sent]), now);
+    return [...(unsentReminder ? [unsentReminder] : []), ...due];
   }
 
   private toNotification(r: PlannedReminder): LocalNotificationSchema {
@@ -244,7 +313,9 @@ export class ReminderService {
       title: r.title,
       body: r.body,
       largeBody: r.body,
-      schedule: { at: r.at },
+      // allowWhileIdle lets the alarm fire while the phone dozes. Without it, a 9:00
+      // reminder can wait until the phone next wakes.
+      schedule: { at: r.at, allowWhileIdle: true },
       // An exact alarm needs a permission that Google Play restricts, and without it the
       // plugin opens the Alarms settings screen. A reminder a few minutes late is fine.
       isExactNotification: false,
@@ -260,15 +331,18 @@ export class ReminderService {
     }
   }
 
-  /** Opens the reminder's page. Before the PIN, keeps it for enter-app-password to open. */
+  /**
+   * Opens the reminder's page. Before the PIN, keeps it for enter-app-password to open.
+   * On a result form, stays put, because leaving would lose what the lab has typed.
+   */
   private async open(route: unknown): Promise<void> {
     if (route !== SYNC_ROUTE && route !== SHIPMENTS_ROUTE) {
       return;
     }
-    const locked = ['/', '/enter-app-password', '/login', '/app-password', '/forgot-password'];
-    if (locked.includes(this.router.url.split('?')[0])) {
-      await this.storage.set(PENDING_ROUTE, route);
-    } else {
+    const current = this.router.url.split('?')[0];
+    if (LOCKED_ROUTES.includes(current)) {
+      await this.storage.set(PENDING_ROUTE, { route, at: Date.now() });
+    } else if (!FORM_ROUTES.some(f => current === f || current.startsWith(f + '/'))) {
       this.router.navigateByUrl(route);
     }
   }

@@ -1,11 +1,12 @@
 import {
-  dueDay, planDueReminders, planUnsentReminder, reminderTime, ShipmentRow,
+  dueDay, nextUnsentState, planDueReminders, planUnsentReminder, reminderTime, ShipmentRow,
   MAX_REMINDERS, SHIPMENTS_ROUTE, SYNC_ROUTE,
 } from './reminder.service';
+import { CrudServiceService } from '../crud/crud-service.service';
 
 function shipment(over: Partial<ShipmentRow> = {}): ShipmentRow {
   return {
-    mapId: '1', shipmentCode: 'Panel43-Screening', status: 'shipped', responseSwitch: 'on',
+    mapId: '1', participantId: '10', shipmentCode: 'Panel43-Screening', status: 'shipped', responseSwitch: 'on',
     resultDueDate: '2026-12-31 23:59:00', updatedOn: '', ...over,
   };
 }
@@ -46,14 +47,16 @@ describe('reminder plan', () => {
     expect(planDueReminders(skipped, new Set(['7']), now)).toEqual([]);
   });
 
-  it('groups shipments that share a due date and counts the labs', () => {
+  it('groups shipments that share a due date and counts distinct labs', () => {
     const plan = planDueReminders([
-      shipment({ mapId: 1 }),
-      shipment({ mapId: 2 }),
-      shipment({ mapId: 3, shipmentCode: 'Panel43-Confirmation' }),
+      shipment({ mapId: 1, participantId: 'A' }),
+      shipment({ mapId: 2, participantId: 'A', shipmentCode: 'Panel43-Confirmation' }),
+      shipment({ mapId: 3, participantId: 'B' }),
     ], new Set(), now);
     expect(plan.length).toBe(2);
-    expect(plan[0].body).toBe('Submit results for Panel43-Confirmation and Panel43-Screening (3 labs) by 31 Dec 2026.');
+    expect(plan[0].body).toBe('Submit results for Panel43-Confirmation and Panel43-Screening (2 labs) by 31 Dec 2026.');
+    expect(planDueReminders([shipment({ mapId: 1 }), shipment({ mapId: 2, shipmentCode: 'X' })], new Set(), now)[0].body)
+      .toBe('Submit results for Panel43-Screening and X by 31 Dec 2026.');
     expect(new Set(plan.map(r => r.id)).size).toBe(2);
   });
 
@@ -74,5 +77,33 @@ describe('reminder plan', () => {
     expect(planUnsentReminder(1, at, now)!.body).toContain('1 result is saved');
     expect(planUnsentReminder(0, at, now)).toBeNull();
     expect(planUnsentReminder(2, at, new Date(2026, 11, 5, 10))).toBeNull();
+  });
+
+  it('moves the results-not-sent reminder to the next day only when a new result is saved', () => {
+    const first = nextUnsentState(null, '7', ['1'], now)!;
+    expect(first).toEqual({ loginId: '7', mapIds: ['1'], at: new Date(2026, 11, 5, 9).toISOString() });
+
+    const later = new Date(2026, 11, 6, 14);
+    expect(nextUnsentState(first, '7', ['1'], later)!.at).toBe(first.at);
+    expect(nextUnsentState(first, '7', ['1', '2'], later)!.at).toBe(new Date(2026, 11, 7, 9).toISOString());
+    expect(nextUnsentState(first, '8', ['1'], later)!.at).toBe(new Date(2026, 11, 7, 9).toISOString());
+    expect(nextUnsentState(first, '7', [], later)).toBeNull();
+  });
+});
+
+describe('CrudServiceService.acceptedMapIds', () => {
+  it('reads a single save', () => {
+    const req = { syncType: 'single', data: { mapId: '5' } };
+    expect(CrudServiceService.acceptedMapIds(req, { status: 'success' })).toEqual(['5']);
+    expect(CrudServiceService.acceptedMapIds(req, { status: 'fail' })).toEqual([]);
+  });
+
+  it('reads each result of a group save', () => {
+    const res = { status: 'failure', data: [
+      { status: 'success', data: { mapId: '1' } },
+      { status: 'fail', data: { mapId: '2' } },
+    ] };
+    expect(CrudServiceService.acceptedMapIds({ syncType: 'group', data: [] }, res)).toEqual(['1']);
+    expect(CrudServiceService.acceptedMapIds({ syncType: 'group' }, { status: 'auth-fail' })).toEqual([]);
   });
 });
