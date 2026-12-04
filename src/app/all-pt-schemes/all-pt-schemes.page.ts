@@ -14,6 +14,7 @@ import {
   SHIPMENTS_REPORTS_DIRECTORY,
 } from "../../app/service/constant";
 import { ModalController } from "@ionic/angular";
+import { ReminderService } from "../service/reminders/reminder.service";
 @Component({
   standalone: false,
   selector: "app-all-pt-schemes",
@@ -54,8 +55,13 @@ search:any;
     public loadingCtrl: LoadingController,
     public alertService: AlertService,
     public popoverController: PopoverController,
-    public modalController: ModalController
+    public modalController: ModalController,
+    private reminders: ReminderService
   ) {}
+
+  ionViewDidEnter() {
+    this.reminders.askPermission();
+  }
 
   ionViewWillEnter(param) {
     this.filterJSON = [];

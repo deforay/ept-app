@@ -33,6 +33,7 @@ import {
   Storage
 } from '@ionic/storage-angular';
 import { Events } from '../events/events.service';
+import { ReminderService } from '../reminders/reminder.service';
 @Injectable({
   providedIn: 'root'
 })
@@ -41,7 +42,7 @@ export class AlertService {
   appVersionNumber: any;
   authToken: any;
   constructor(public alertController: AlertController, private router: Router, private market: Market, private storage: Storage,
-    public eventCtrl: Events, ) {}
+    public eventCtrl: Events, private reminders: ReminderService) {}
 
   async presentAlertConfirm(headerMessage: string, subtitle: string, contentMessage: string, rightSideButtonText: string, leftSideButtonText: string, alertName ? : any) {
     const element = await this.alertController.getTop();
@@ -116,6 +117,7 @@ export class AlertService {
         cssClass: 'secondary',
         handler: () => {
           if (alertName == 'logoutAlert') {
+            this.reminders.clear();
             this.router.navigate(['/login'], {replaceUrl: true});
             this.storage.set("isLogOut", false);
           }

@@ -10,6 +10,7 @@ import { CrudServiceService } from "../../app/service/crud/crud-service.service"
 import { MenuController, LoadingController } from "@ionic/angular";
 import { Events } from '../service/events/events.service';
 import { FingerprintAIO } from "../service/native/native";
+import { ReminderService } from "../service/reminders/reminder.service";
 @Component({
   standalone: false,
   selector: "app-enter-app-password",
@@ -62,8 +63,15 @@ export class EnterAppPasswordPage implements OnInit {
     public loadingCtrl: LoadingController,
     public events: Events,
     public toastService: ToastService,
-    private faio: FingerprintAIO
+    private faio: FingerprintAIO,
+    private reminders: ReminderService
   ) {}
+
+  /** Opens the shipment list, or the page of a reminder that was tapped before the PIN. */
+  private async openStartPage() {
+    const route = (await this.reminders.takePendingRoute()) ?? "/all-pt-schemes";
+    this.router.navigate([route], { replaceUrl: true });
+  }
 
   ionViewDidEnter() {
     // the root left menu should be disabled on this page
@@ -153,9 +161,7 @@ this.storage.get("appPin").then((pin) => {
                     replaceUrl: true,
                   });
                 } else {
-                  this.router.navigate(["/all-pt-schemes"], {
-                    replaceUrl: true,
-                  });
+                  this.openStartPage();
                 }
               });
 
@@ -236,9 +242,7 @@ this.storage.get("appPin").then((pin) => {
                 replaceUrl: true,
               });
             } else {
-              this.router.navigate(["/all-pt-schemes"], {
-                replaceUrl: true,
-              });
+              this.openStartPage();
             }
           });
 
@@ -310,9 +314,7 @@ this.storage.get("appPin").then((pin) => {
                 replaceUrl: true,
               });
             } else {
-              this.router.navigate(["/all-pt-schemes"], {
-                replaceUrl: true,
-              });
+              this.openStartPage();
             }
           });
 

@@ -35,6 +35,7 @@
     "@capacitor/file-transfer": "^3.0.0",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/network": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
