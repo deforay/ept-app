@@ -15,6 +15,7 @@ import {
 } from "../../app/service/constant";
 import { ModalController } from "@ionic/angular";
 import { ReminderService } from "../service/reminders/reminder.service";
+import { RESULTS_SYNCED } from "../service/result-sync/result-sync.service";
 @Component({
   standalone: false,
   selector: "app-all-pt-schemes",
@@ -263,7 +264,16 @@ search:any;
     });
   }
 
-  ngOnInit() {}
+  /** Reloads the list when automatic sync sends results, so they no longer show as unsynced. */
+  private onSynced = () => { this.onloadShipment(); };
+
+  ngOnInit() {
+    this.events.subscribe(RESULTS_SYNCED, this.onSynced);
+  }
+
+  ngOnDestroy() {
+    this.events.unsubscribe(RESULTS_SYNCED, this.onSynced);
+  }
 
   /** Due date has passed and the participant has not responded yet. */
   isOverdue(item): boolean {
