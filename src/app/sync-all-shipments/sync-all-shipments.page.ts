@@ -44,21 +44,6 @@ export class SyncAllShipmentsPage implements OnInit {
   existingLabIndex: any;
   loginID: any;
   shippingsUnsyncedArray: any = [];
-  failureAlertCount: number = 0;
-  errSyncAllCount: number = 0;
-  authFailAlertCount: number = 0;
-  versionFailAlertCount: number = 0;
-  totSyncArrayLength: number;
-  responseSuccessCount: number;
-  responseErrorCount: number;
-  syncDataCount: number;
-  syncShipmentsJSON = {};
-  resultArray = [];
-  syncedShipmentIndex: any;
-  copylocalStorageUnSyncedArray = [];
-  subListRespSuccessCount: number;
-  subListRespErrorCount: number;
-  shipmentSubListArray = [];
   authToken: any;
   appVersionNumber: any;
   TestFormArray: any;
@@ -256,181 +241,62 @@ private router: Router, public modalController: ModalController,
     loading.dismiss();
   }
 
+  /**
+   * Sends the unsent results in batches of syncDataLimit, one batch at a time. The server
+   * answers each batch with one status per result, and 'failure' when any one failed, so
+   * every result it accepted leaves the phone even when others in its batch did not.
+   */
   async syncShipments() {
- 
-    this.totSyncArrayLength = this.localStorageUnSyncedArray.length;
-    this.copylocalStorageUnSyncedArray = Array.from(this.localStorageUnSyncedArray);
+    const batches = _.chunk(Array.from(this.localStorageUnSyncedArray), syncDataLimit);
+    const total = this.localStorageUnSyncedArray.length;
+    const sent = new Set<string>();
+    let stopped: any = null;
 
-    if (this.totSyncArrayLength > syncDataLimit) {
-      this.syncDataCount = Math.floor(this.totSyncArrayLength / syncDataLimit) + (this.totSyncArrayLength % syncDataLimit);
-    } else if (this.totSyncArrayLength <= syncDataLimit) {
-      this.syncDataCount = 1;
-    } else {}
-
-    if (this.syncDataCount == 1) {
-
-      this.responseSuccessCount = 0;
-      this.responseErrorCount = 0;
-
-      this.syncShipmentsJSON = {
-        "authToken": this.authToken,
-        "appVersion": this.appVersionNumber,
-        "syncType": "group",
-        "data": this.localStorageUnSyncedArray
-      }
-
-      this.CrudServiceService.postData('/api/shipments/save-form', this.syncShipmentsJSON).then((result) => {
-      
-          console.log(result);
-
-          if (result["status"] == 'success') {
-            this.resultArray = [];
-            this.resultArray.push(result['data']);
-
-            this.resultArray[0].forEach((result, index) => {
-              if (result.status == "success") {
-                this.responseSuccessCount = this.responseSuccessCount + 1;
-
-                this.localStorageUnSyncedArray.forEach((localUnSynced, index) => {
-                  if (localUnSynced.mapId == result.data.mapId) {
-                    this.syncedShipmentIndex = _.findIndex(this.localStorageUnSyncedArray, {
-                        mapId: result.data.mapId
-                      }
-
-                    );
-                    this.localStorageUnSyncedArray.splice(this.syncedShipmentIndex, 1);
-                  }
-                })
-
-              } else {
-                this.responseErrorCount = this.responseErrorCount + 1;
-              }
-            })
-
-            this.localShipmentArray[this.existingLabIndex].shipmentArray = this.localStorageUnSyncedArray;
-            this.storage.set("localShipmentForm", this.localShipmentArray);
-    
-            if ((this.responseSuccessCount + this.responseErrorCount) == this.totSyncArrayLength) {
-
-              if (this.responseSuccessCount != 0 && this.responseErrorCount == 0) {
-                this.alertService.presentAlert('Success', +this.responseSuccessCount + ' records synced successfully','syncProcessAlert');
-              }
-
-              if (this.responseSuccessCount != 0 && this.responseErrorCount != 0) {
-                this.alertService.presentAlert('Success', +this.responseSuccessCount + ' records synced and ' + this.responseErrorCount + ' records unsynced successfully','syncProcessAlert');
-              }
-
-              if (this.responseSuccessCount == 0 && this.responseErrorCount != 0) {
-                this.alertService.presentAlert('Success', +this.responseErrorCount + ' records unsynced','syncProcessAlert');
-              }
-          
-            }
-          } else if (result["status"] == "auth-fail") {
-            this.alertService.presentAlert('Alert', result["message"]);
-            this.storage.set("isLogOut", true);
-            this.router.navigate(['/login']);
-
-          } else {
-
-            this.alertService.presentAlert('Alert', result["message"]);
-          }
-        }
-        , (err) => {
-
-          this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
-
-        }
-      );
-    } else {
-
-      this.subListRespSuccessCount = 0;
-      this.subListRespErrorCount = 0;
-      this.authFailAlertCount = 0;
-      this.versionFailAlertCount = 0;
-      this.failureAlertCount = 0;
-      this.errSyncAllCount = 0;
-
-      _.times(this.syncDataCount, () => {
-        this.shipmentSubListArray = this.copylocalStorageUnSyncedArray.splice(0, syncDataLimit);
-
-        this.syncShipmentsJSON = {
-
-          "authToken": this.authToken,
-          "appVersion": this.appVersionNumber,
-          "syncType": "group",
-          "data": this.shipmentSubListArray
-        }
-
-        console.log(this.syncShipmentsJSON);
-
-        this.CrudServiceService.postData('/api/shipments/save-form', this.syncShipmentsJSON).then((result) => {
-
-          if (result["status"] == 'success') {
-            console.log(result);
-            this.resultArray = [];
-            this.resultArray.push(result['data']);
-
-            this.resultArray[0].forEach((result, index) => {
-
-              if (result.status == "success") {
-                this.subListRespSuccessCount = this.subListRespSuccessCount + 1;
-
-                this.localStorageUnSyncedArray.forEach((localSubUnSynced, index) => {
-
-                  if (localSubUnSynced.mapId == result.data.mapId) {
-                    let syncedSubShipmentIndex = _.findIndex(this.localStorageUnSyncedArray, {
-                        mapId: result.data.mapId
-                      }
-
-                    );
-                    this.localStorageUnSyncedArray.splice(syncedSubShipmentIndex, 1);
-                  }
-                })
-              } else {
-                this.subListRespErrorCount = this.subListRespErrorCount + 1;
-              }
-            })
-            this.localShipmentArray[this.existingLabIndex].shipmentArray = this.localStorageUnSyncedArray;
-            this.storage.set("localShipmentForm", this.localShipmentArray);
-      
-            if ((this.subListRespSuccessCount + this.subListRespErrorCount) == this.totSyncArrayLength) {
-
-              if (this.subListRespSuccessCount != 0 && this.subListRespErrorCount == 0) {
-                this.alertService.presentAlert('Success', +this.subListRespSuccessCount + ' records synced successfully','syncProcessAlert');
-              }
-
-              if (this.subListRespSuccessCount != 0 && this.subListRespErrorCount != 0) {
-                this.alertService.presentAlert('Success', +this.subListRespSuccessCount + ' records synced and ' + this.subListRespErrorCount + ' records unsynced successfully','syncProcessAlert');
-              }
-
-              if (this.subListRespSuccessCount == 0 && this.subListRespErrorCount != 0) {
-                this.alertService.presentAlert('Success', +this.subListRespSuccessCount + ' records unsynced','syncProcessAlert');
-              }
-    
-            }
-          
-          } else if (result["status"] == "auth-fail") {
-
-            if (this.authFailAlertCount == 0) {
-              this.alertService.presentAlert('Alert', result["message"]);
-              this.authFailAlertCount++;
-              this.storage.set("isLogOut", true);
-              this.router.navigate(['/login']);
-            }
-
-          } else {
-            if (this.failureAlertCount == 0) {
-              this.alertService.presentAlert('Alert', result["message"]);
-              this.failureAlertCount++;
-            }
-          }
-        }, (err) => {
-          if (this.errSyncAllCount == 0) {
-            this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
-            this.errSyncAllCount++;
-          }
+    for (const batch of batches) {
+      let result: any;
+      try {
+        result = await this.CrudServiceService.postData('/api/shipments/save-form', {
+          authToken: this.authToken,
+          appVersion: this.appVersionNumber,
+          syncType: 'group',
+          data: batch,
         });
-      })
+      } catch {
+        stopped = { status: 'error' };
+        break;
+      }
+      if ((result?.status == 'success' || result?.status == 'failure') && Array.isArray(result.data)) {
+        result.data.filter(r => r?.status == 'success').forEach(r => sent.add(String(r.data?.mapId)));
+      } else {
+        // auth-fail, version-failed, offline or an unreadable answer: later batches would fail the same way.
+        stopped = result ?? { status: 'error' };
+        break;
+      }
+    }
+
+    if (sent.size > 0) {
+      this.localStorageUnSyncedArray = this.localStorageUnSyncedArray.filter(f => !sent.has(String(f.mapId)));
+      this.localShipmentArray[this.existingLabIndex].shipmentArray = this.localStorageUnSyncedArray;
+      await this.storage.set('localShipmentForm', this.localShipmentArray);
+    }
+
+    if (stopped?.status == 'auth-fail') {
+      this.alertService.presentAlert('Alert', stopped.message);
+      this.storage.set('isLogOut', true);
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    const notSent = total - sent.size;
+    const results = (n: number) => (n == 1 ? '1 result' : n + ' results');
+    if (notSent == 0) {
+      this.alertService.presentAlert('Success', results(sent.size) + ' synced.', 'syncProcessAlert');
+    } else if (stopped && sent.size == 0) {
+      this.alertService.presentAlert('Alert', stopped.message || 'Something went wrong. Try again later.');
+    } else if (sent.size > 0) {
+      this.alertService.presentAlert('Alert', results(sent.size) + ' synced. ' + results(notSent) + ' not synced. Try again later.', 'syncProcessAlert');
+    } else {
+      this.alertService.presentAlert('Alert', results(notSent) + ' not synced. Try again later.');
     }
   }
 }
