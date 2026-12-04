@@ -28,6 +28,7 @@ import {
   LoadingController
 } from '@ionic/angular';
 import { Network } from '../service/native/native';
+import { ReminderService } from '../service/reminders/reminder.service';
 
 @Component({
   standalone: false,
@@ -50,10 +51,13 @@ export class SyncAllShipmentsPage implements OnInit {
   localStorageSelectedFormArray: any = [];
   isViewOnlyAccess: boolean;
   shipmentArray:any=[];
+  /** True while syncShipments runs, so a second tap does not send the same results again. */
+  isSyncing = false;
 networkType: string;
   constructor(private storage: Storage,public events:Events, public network: Network,
 private router: Router, public modalController: ModalController,
-    public LoaderService: LoaderService, public CrudServiceService: CrudServiceService, public alertService: AlertService, public loadingCtrl: LoadingController) {
+    public LoaderService: LoaderService, public CrudServiceService: CrudServiceService, public alertService: AlertService, public loadingCtrl: LoadingController,
+    private reminders: ReminderService) {
 
     this.storage.get('participantLogin').then((partiLoginResult) => {
       if (partiLoginResult.id) {
@@ -245,12 +249,27 @@ private router: Router, public modalController: ModalController,
    * Sends the unsent results in batches of syncDataLimit, one batch at a time. The server
    * answers each batch with one status per result, and 'failure' when any one failed, so
    * every result it accepted leaves the phone even when others in its batch did not.
+   * Accepted results are removed from storage after each batch, so a later batch that
+   * hangs or fails cannot make them count as unsent again.
    */
   async syncShipments() {
+    if (this.isSyncing || this.localStorageUnSyncedArray.length == 0) {
+      return;
+    }
+    this.isSyncing = true;
+    try {
+      await this.sendBatches();
+    } finally {
+      this.isSyncing = false;
+    }
+  }
+
+  private async sendBatches() {
     const batches = _.chunk(Array.from(this.localStorageUnSyncedArray), syncDataLimit);
     const total = this.localStorageUnSyncedArray.length;
-    const sent = new Set<string>();
+    let sentCount = 0;
     let stopped: any = null;
+    let serverMessage = '';
 
     for (const batch of batches) {
       let result: any;
@@ -266,7 +285,20 @@ private router: Router, public modalController: ModalController,
         break;
       }
       if ((result?.status == 'success' || result?.status == 'failure') && Array.isArray(result.data)) {
-        result.data.filter(r => r?.status == 'success').forEach(r => sent.add(String(r.data?.mapId)));
+        if (result.message) {
+          serverMessage = result.message;
+        }
+        // Count only results from this batch, so an odd answer cannot inflate the count.
+        const inBatch = new Set(batch.map((f: any) => String(f.mapId)));
+        const accepted = new Set<string>(result.data
+          .filter((r: any) => r?.status == 'success' && r.data?.mapId != null && inBatch.has(String(r.data.mapId)))
+          .map((r: any) => String(r.data.mapId)));
+        if (accepted.size > 0) {
+          sentCount += accepted.size;
+          this.localStorageUnSyncedArray = this.localStorageUnSyncedArray.filter((f: any) => !accepted.has(String(f.mapId)));
+          this.localShipmentArray[this.existingLabIndex].shipmentArray = this.localStorageUnSyncedArray;
+          await this.storage.set('localShipmentForm', this.localShipmentArray);
+        }
       } else {
         // auth-fail, version-failed, offline or an unreadable answer: later batches would fail the same way.
         stopped = result ?? { status: 'error' };
@@ -274,10 +306,9 @@ private router: Router, public modalController: ModalController,
       }
     }
 
-    if (sent.size > 0) {
-      this.localStorageUnSyncedArray = this.localStorageUnSyncedArray.filter(f => !sent.has(String(f.mapId)));
-      this.localShipmentArray[this.existingLabIndex].shipmentArray = this.localStorageUnSyncedArray;
-      await this.storage.set('localShipmentForm', this.localShipmentArray);
+    if (sentCount > 0) {
+      // Plan reminders from the shorter list, so the results-not-sent reminder stops counting these.
+      this.reminders.refresh();
     }
 
     if (stopped?.status == 'auth-fail') {
@@ -287,16 +318,16 @@ private router: Router, public modalController: ModalController,
       return;
     }
 
-    const notSent = total - sent.size;
+    const notSent = total - sentCount;
     const results = (n: number) => (n == 1 ? '1 result' : n + ' results');
+    const reason = stopped?.message || serverMessage;
     if (notSent == 0) {
-      this.alertService.presentAlert('Success', results(sent.size) + ' synced.', 'syncProcessAlert');
-    } else if (stopped && sent.size == 0) {
-      this.alertService.presentAlert('Alert', stopped.message || 'Something went wrong. Try again later.');
-    } else if (sent.size > 0) {
-      this.alertService.presentAlert('Alert', results(sent.size) + ' synced. ' + results(notSent) + ' not synced. Try again later.', 'syncProcessAlert');
+      this.alertService.presentAlert('Success', results(sentCount) + ' synced.', 'syncProcessAlert');
+    } else if (sentCount > 0) {
+      this.alertService.presentAlert('Alert', results(sentCount) + ' synced. ' + results(notSent) + ' not synced. '
+        + (reason ? reason : 'Try again later.'), 'syncProcessAlert');
     } else {
-      this.alertService.presentAlert('Alert', results(notSent) + ' not synced. Try again later.');
+      this.alertService.presentAlert('Alert', reason || (stopped ? 'Something went wrong. Try again later.' : results(notSent) + ' not synced. Try again later.'));
     }
   }
 }

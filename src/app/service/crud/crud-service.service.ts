@@ -28,7 +28,10 @@ import { ReminderService } from '../reminders/reminder.service';
 export class CrudServiceService {
   // loading;
   server_url: any;
-  networkType: string;
+  /** Read on each call: a value read once at start-up stays 'none' after the connection returns. */
+  get networkType(): string {
+    return this.network.type;
+  }
 
   constructor(public http: HttpClient,
     private storage: Storage,
@@ -37,7 +40,6 @@ export class CrudServiceService {
     public network: Network,
     private reminders: ReminderService,
   ) {
-    this.networkType = this.network.type;
   }
 
   /** The mapIds of the results that a save-form response says the server accepted. */
@@ -93,7 +95,12 @@ export class CrudServiceService {
                 reject(err);
               });
           } else {
-            return false;
+            // Without a server address there is nothing to send to. Settle the promise, so
+            // the caller and its loader do not wait forever.
+            if (loading) {
+              loading.dismiss();
+            }
+            reject(new Error('No server address is stored.'));
           }
         })
       });
