@@ -118,12 +118,15 @@ export class CrudServiceService {
                 headers: headers
               })
               .subscribe(res => {
+                if (URL === '/api/shipments/save-form') {
+                  this.reminders.markSent(CrudServiceService.acceptedMapIds(credentials, res));
+                }
                 resolve(res);
               }, (err) => {
                 reject(err);
               });
           } else {
-            return false;
+            reject(new Error('No server address is stored.'));
           }
         })
       });
