@@ -57,6 +57,8 @@ describe('reminder plan', () => {
     expect(plan[0].body).toBe('Submit results for Panel43-Confirmation and Panel43-Screening (2 labs) by 31 Dec 2026.');
     expect(planDueReminders([shipment({ mapId: 1 }), shipment({ mapId: 2, shipmentCode: 'X' })], new Set(), now)[0].body)
       .toBe('Submit results for Panel43-Screening and X by 31 Dec 2026.');
+    const noIds = [shipment({ mapId: 1 }), shipment({ mapId: 2 })].map(r => ({ ...r, participantId: undefined }));
+    expect(planDueReminders(noIds, new Set(), now)[0].body).toContain('(2 labs)');
     expect(new Set(plan.map(r => r.id)).size).toBe(2);
   });
 
