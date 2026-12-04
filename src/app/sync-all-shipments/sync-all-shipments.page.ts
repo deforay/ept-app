@@ -105,14 +105,14 @@ private router: Router, public modalController: ModalController,
       if (partiLoginResult?.id) {
         this.loginID = partiLoginResult.id;
       }
-      if (shipmentArray.length != 0) {
+      if (shipmentArray?.length) {
         this.shipmentArray = shipmentArray;
       }
       this.storage.get('localShipmentForm').then((localShipmentForm) => {
 
         this.localStorageUnSyncedArray = [];
   
-        if (localShipmentForm.length != 0) {
+        if (localShipmentForm?.length) {
           this.localShipmentArray = localShipmentForm;
   
           this.existingLabIndex = _.findIndex(localShipmentForm, {

@@ -20,6 +20,7 @@ import {
 import {
   stripcolor
 } from '../../service/constant';
+import { ReminderService } from '../reminders/reminder.service';
 
 ///import 'rxjs/add/operator/map';
 
@@ -34,8 +35,23 @@ export class CrudServiceService {
     public loadingCtrl: LoadingController,
     public alertService: AlertService,
     public network: Network,
+    private reminders: ReminderService,
   ) {
     this.networkType = this.network.type;
+  }
+
+  /** The mapIds of the results that a save-form response says the server accepted. */
+  static acceptedMapIds(request, response): (string | number)[] {
+    if (!response || !request) {
+      return [];
+    }
+    if (request.syncType === 'single') {
+      return response.status === 'success' && request.data ? [request.data.mapId] : [];
+    }
+    // A group save answers 'failure' when any one result fails, and lists each result.
+    return Array.isArray(response.data)
+      ? response.data.filter(r => r?.status === 'success').map(r => r.data?.mapId)
+      : [];
   }
 
 
@@ -65,6 +81,9 @@ export class CrudServiceService {
               .subscribe(res => {
                 if (loading) {
                   loading.dismiss();
+                }
+                if (URL === '/api/shipments/save-form') {
+                  this.reminders.markSent(CrudServiceService.acceptedMapIds(credentials, res));
                 }
                 resolve(res);
               }, (err) => {
