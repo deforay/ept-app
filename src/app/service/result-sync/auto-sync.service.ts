@@ -6,6 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { filter } from 'rxjs/operators';
 import { Network } from '../native/native';
 import { ToastService } from '../toast/toast.service';
+import { AlertService } from '../alert/alert.service';
 import { ResultSyncService } from './result-sync.service';
 
 /** Pages where the app is locked: no sync until the lab has logged in or entered the PIN. */
@@ -40,6 +41,8 @@ export function isForm(url: string): boolean {
 export class AutoSyncService {
   private started = false;
   private lastTry = 0;
+  /** The server said the app is too old. Said once per session, since every retry would say it again. */
+  private versionToldOnce = false;
 
   constructor(
     private storage: Storage,
@@ -48,6 +51,7 @@ export class AutoSyncService {
     private zone: NgZone,
     private toast: ToastService,
     private resultSync: ResultSyncService,
+    private alerts: AlertService,
   ) { }
 
   start(): void {
@@ -94,7 +98,17 @@ export class AutoSyncService {
         this.toast.presentToastWithOptions(
           outcome.sent === 1 ? '1 saved result synced.' : `${outcome.sent} saved results synced.`);
       }
-      // Failures stay quiet: the results stay on the Sync page, and its reminder still shows.
+      const stopped = outcome?.stopped?.status;
+      if (stopped === 'auth-fail') {
+        // The login no longer works, so no sync can succeed. Log out, as Sync All does.
+        this.alerts.presentAlert('Alert', outcome!.reason || 'Log in again to send your saved results.');
+        await this.storage.set('isLogOut', true);
+        this.router.navigate(['/login']);
+      } else if (stopped === 'version-failed' && !this.versionToldOnce) {
+        this.versionToldOnce = true;
+        this.alerts.presentAlert('Alert', outcome!.reason || 'Update the app to send your saved results.');
+      }
+      // Other failures stay quiet: the results stay on the Sync page, and its reminder still shows.
     } catch (e) {
       console.error('Automatic sync failed', e);
     }

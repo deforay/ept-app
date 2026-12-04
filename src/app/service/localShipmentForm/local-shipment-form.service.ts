@@ -4,7 +4,10 @@ import { LoaderService, AlertService } from "../../../app/service/providers";
 import { Router } from "@angular/router";
 import _ from "lodash";
 import { LoadingController, Platform } from "@ionic/angular";
-import { HttpClient } from '@angular/common/http';@Injectable({
+import { HttpClient } from '@angular/common/http';
+import { LocalFormsStore } from './local-forms.store';
+
+@Injectable({
   providedIn: "root",
 })
 export class LocalShipmentFormService {
@@ -22,7 +25,8 @@ export class LocalShipmentFormService {
     private router: Router,
     public alertService: AlertService,
     public LoaderService: LoaderService,
-    public loadingCtrl: LoadingController
+    public loadingCtrl: LoadingController,
+    private localForms: LocalFormsStore
   ) {
 
      
@@ -59,66 +63,57 @@ export class LocalShipmentFormService {
     });
     await loading.present();
 
-    this.storage.get("localShipmentForm").then((localShipmentForm) => {
-      if (localShipmentForm) {
-        this.localShipmentFormArray = localShipmentForm;
-        this.storage.get("participantLogin").then((participantLogin) => {
-          if (participantLogin) {
-            this.existingLabArray = this.localShipmentFormArray.filter(
-              (localArray) => localArray.loginID == participantLogin.id
-            );
+    const participantLogin = await this.storage.get("participantLogin");
+    // Through the store, so a sync running at the same time cannot undo this save.
+    await this.localForms.update((localShipmentForm) => {
+      this.localShipmentFormArray = localShipmentForm;
+      if (participantLogin) {
+        this.existingLabArray = this.localShipmentFormArray.filter(
+          (localArray) => localArray.loginID == participantLogin.id
+        );
 
-            if (this.existingLabArray.length == 0) {
-              this.currentFormArray = [];
-              this.currentFormArray.push(formJSON["data"]);
-              this.localShipmentFormArray.push({
-                loginID: participantLogin.id,
-                labName: participantLogin.name,
-                authToken: this.authToken,
-                appVersion: this.appVersionNumber,
-                syncType: "group",
-                shipmentArray: this.currentFormArray,
-              });
-            } else {
-              this.existingLabIndex = _.findIndex(this.localShipmentFormArray, {
-                loginID: participantLogin.id,
-              });
+        if (this.existingLabArray.length == 0) {
+          this.currentFormArray = [];
+          this.currentFormArray.push(formJSON["data"]);
+          this.localShipmentFormArray.push({
+            loginID: participantLogin.id,
+            labName: participantLogin.name,
+            authToken: this.authToken,
+            appVersion: this.appVersionNumber,
+            syncType: "group",
+            shipmentArray: this.currentFormArray,
+          });
+        } else {
+          this.existingLabIndex = _.findIndex(this.localShipmentFormArray, {
+            loginID: participantLogin.id,
+          });
 
-              //find existing old shipment id and removing it start...
-              let existingoldShipmentIndex = _.findIndex(
-                this.localShipmentFormArray[this.existingLabIndex]
-                  .shipmentArray,
-                {
-                  mapId: formJSON["data"].mapId,
-                }
-              );
-              if (existingoldShipmentIndex != -1) {
-                this.localShipmentFormArray[
-                  this.existingLabIndex
-                ].shipmentArray.splice(existingoldShipmentIndex, 1);
-              }
-              //end...
-              this.existingShipmentArray =
-                this.localShipmentFormArray[
-                  this.existingLabIndex
-                ].shipmentArray;
-              this.localShipmentFormArray[this.existingLabIndex].shipmentArray =
-                this.existingShipmentArray.concat(formJSON["data"]);
+          //find existing old shipment id and removing it start...
+          let existingoldShipmentIndex = _.findIndex(
+            this.localShipmentFormArray[this.existingLabIndex].shipmentArray,
+            {
+              mapId: formJSON["data"].mapId,
             }
+          );
+          if (existingoldShipmentIndex != -1) {
+            this.localShipmentFormArray[this.existingLabIndex].shipmentArray.splice(existingoldShipmentIndex, 1);
           }
-
-          this.storage.set("localShipmentForm", this.localShipmentFormArray);
-
-          if (this.localShipmentFormArray.length != 0) {
-            this.alertService.presentAlert(
-              "Success",
-              "Thank you for submitting your result.<br> Your result is recorded on this device.<br><br>To send the result to the PT provider, connect to the internet, then tap Sync.",
-              "offlineSyncMsg"
-            );
-          }
-        });
+          //end...
+          this.existingShipmentArray = this.localShipmentFormArray[this.existingLabIndex].shipmentArray;
+          this.localShipmentFormArray[this.existingLabIndex].shipmentArray =
+            this.existingShipmentArray.concat(formJSON["data"]);
+        }
       }
+      return this.localShipmentFormArray;
     });
+
+    if (this.localShipmentFormArray.length != 0) {
+      this.alertService.presentAlert(
+        "Success",
+        "Thank you for submitting your result.<br> Your result is recorded on this device.<br><br>To send the result to the PT provider, connect to the internet, then tap Sync.",
+        "offlineSyncMsg"
+      );
+    }
     loading.dismiss();
   }
 }

@@ -262,7 +262,15 @@ private router: Router, public modalController: ModalController,
 
   /** Sends every unsent result, then tells the lab how many went. */
   async syncShipments() {
-    const outcome = await this.resultSync.syncAll(true);
+    let outcome;
+    try {
+      outcome = await this.resultSync.syncAll(true);
+    } catch (e) {
+      console.error('Sync failed', e);
+      this.loadUnsynced();
+      this.alertService.presentAlert('Alert', 'Something went wrong. Try again later.');
+      return;
+    }
     if (!outcome) {
       return;
     }

@@ -5,9 +5,12 @@ import { syncDataLimit } from '../constant';
 import { CrudServiceService } from '../crud/crud-service.service';
 import { Events } from '../events/events.service';
 import { ReminderService } from '../reminders/reminder.service';
+import { LocalFormsStore } from '../localShipmentForm/local-forms.store';
 
 /** Published with the number of results sent, after a sync sends at least one. */
 export const RESULTS_SYNCED = 'results:synced';
+/** How long one batch may take before the sync gives up and keeps its results for next time. */
+export const BATCH_TIMEOUT_MS = 2 * 60 * 1000;
 
 export interface SyncOutcome {
   /** Unsent results on the phone when the sync started. */
@@ -33,6 +36,7 @@ export class ResultSyncService {
     private crud: CrudServiceService,
     private events: Events,
     private reminders: ReminderService,
+    private localForms: LocalFormsStore,
   ) { }
 
   get isSyncing(): boolean {
@@ -79,23 +83,30 @@ export class ResultSyncService {
     for (const batch of _.chunk(forms, syncDataLimit)) {
       const body = { authToken: login.authToken, appVersion, syncType: 'group', data: batch };
       let result: any;
+      let timer: any;
       try {
-        result = showLoader
-          ? await this.crud.postData('/api/shipments/save-form', body)
-          : await this.crud.postDataWithoutLoader('/api/shipments/save-form', body);
+        const request = showLoader
+          ? this.crud.postData('/api/shipments/save-form', body)
+          : this.crud.postDataWithoutLoader('/api/shipments/save-form', body);
+        // A request that never answers must not keep every later sync waiting.
+        const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), BATCH_TIMEOUT_MS); });
+        result = await Promise.race([request, timeout]);
       } catch {
         outcome.stopped = { status: 'error' };
         break;
+      } finally {
+        clearTimeout(timer);
       }
       if ((result?.status == 'success' || result?.status == 'failure') && Array.isArray(result.data)) {
         if (result.message) {
           outcome.reason = result.message;
         }
-        // Count only results from this batch, so an odd answer cannot inflate the count.
+        // Count each result from this batch once, so an odd answer cannot inflate the count.
         const inBatch = new Map(batch.map((f: any) => [String(f.mapId), f]));
-        const accepted = result.data
+        const acceptedIds = new Set<string>(result.data
           .filter((r: any) => r?.status == 'success' && r.data?.mapId != null && inBatch.has(String(r.data.mapId)))
-          .map((r: any) => inBatch.get(String(r.data.mapId)));
+          .map((r: any) => String(r.data.mapId)));
+        const accepted = [...acceptedIds].map(id => inBatch.get(id));
         outcome.sent += await this.removeSent(login.id, accepted);
       } else {
         // auth-fail, version-failed, offline or an unreadable answer: later batches would fail the same way.
@@ -125,13 +136,14 @@ export class ResultSyncService {
       return 0;
     }
     const sentVersions = new Map(accepted.map(f => [String(f.mapId), JSON.stringify(f)]));
-    const localForms = (await this.storage.get('localShipmentForm')) ?? [];
-    const entry = localForms.find((f: any) => f.loginID == loginId);
-    if (entry) {
-      entry.shipmentArray = (entry.shipmentArray ?? []).filter(
-        (f: any) => sentVersions.get(String(f.mapId)) !== JSON.stringify(f));
-      await this.storage.set('localShipmentForm', localForms);
-    }
+    await this.localForms.update(localForms => {
+      const entry = localForms.find((f: any) => f.loginID == loginId);
+      if (entry) {
+        entry.shipmentArray = (entry.shipmentArray ?? []).filter(
+          (f: any) => sentVersions.get(String(f.mapId)) !== JSON.stringify(f));
+      }
+      return localForms;
+    });
     return accepted.length;
   }
 }

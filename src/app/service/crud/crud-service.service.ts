@@ -21,6 +21,7 @@ import {
   stripcolor
 } from '../../service/constant';
 import { ReminderService } from '../reminders/reminder.service';
+import { LocalFormsStore } from '../localShipmentForm/local-forms.store';
 
 ///import 'rxjs/add/operator/map';
 
@@ -39,6 +40,7 @@ export class CrudServiceService {
     public alertService: AlertService,
     public network: Network,
     private reminders: ReminderService,
+    private localForms: LocalFormsStore,
   ) {
   }
 
@@ -56,6 +58,21 @@ export class CrudServiceService {
       : [];
   }
 
+
+  /**
+   * After a save the server accepted: records it for the reminders. An online save of one
+   * result also removes any older copy of it saved on the phone, so a later sync cannot send
+   * that copy over the newer result.
+   */
+  private afterSave(request, response): void {
+    const accepted = CrudServiceService.acceptedMapIds(request, response);
+    this.reminders.markSent(accepted);
+    if (request?.syncType === 'single' && accepted.length > 0) {
+      this.storage.get('participantLogin')
+        .then(login => login?.id ? this.localForms.removeMapIds(login.id, accepted) : undefined)
+        .catch(e => console.error('Saved copy not removed', e));
+    }
+  }
 
   //post service call
   async postData(URL, credentials) {
@@ -85,7 +102,7 @@ export class CrudServiceService {
                   loading.dismiss();
                 }
                 if (URL === '/api/shipments/save-form') {
-                  this.reminders.markSent(CrudServiceService.acceptedMapIds(credentials, res));
+                  this.afterSave(credentials, res);
                 }
                 resolve(res);
               }, (err) => {
@@ -119,7 +136,7 @@ export class CrudServiceService {
               })
               .subscribe(res => {
                 if (URL === '/api/shipments/save-form') {
-                  this.reminders.markSent(CrudServiceService.acceptedMapIds(credentials, res));
+                  this.afterSave(credentials, res);
                 }
                 resolve(res);
               }, (err) => {
