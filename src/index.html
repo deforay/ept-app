@@ -7,7 +7,10 @@
 
   <base href="/" />
 
-  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- No viewport-fit=cover. With it, Capacitor's SystemBars stops padding the WebView on
+       Android System WebView 140 and later, and the pages draw under the navigation bar.
+       The three-button bar then takes taps meant for the Submit button at the page end. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />
 
